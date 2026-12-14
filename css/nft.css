@@ -1,0 +1,6 @@
+/* nft.html — the hero here is a plate without a background image */
+.hero{min-height:auto;justify-content:flex-start;padding:20px 0;}
+.hero-nav{background:rgba(6,8,14,.97);}
+.hero-content{padding:96px 32px 56px;}
+.hero-services{white-space:normal;letter-spacing:2px;}
+@media(max-width:600px){.hero-content{padding:72px 12px 40px;}}

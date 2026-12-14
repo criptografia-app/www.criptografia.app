@@ -1,0 +1,50 @@
+/* Holographic Turing head (index.html hero). Pure CSS; tilt via js/site.js. */
+.holo{margin:0;display:flex;justify-content:center;}
+.holo-stage{--tx:0deg;--ty:0deg;position:relative;width:min(100%,520px);aspect-ratio:596/700;perspective:1200px;}
+
+/* the head: engraving in screen blend, so black ink vanishes and light lines glow */
+.holo-head{position:absolute;left:4%;right:4%;top:0;aspect-ratio:596/544;
+  transform:rotateX(var(--tx)) rotateY(var(--ty));transform-style:preserve-3d;transition:transform .25s ease-out;
+  animation:holo-float 6s ease-in-out infinite,holo-flicker 7s steps(1) infinite;}
+.holo-img{display:block;width:100%;height:auto;mix-blend-mode:screen;
+  filter:invert(1) sepia(1) hue-rotate(140deg) saturate(3.2) brightness(.95) contrast(1.25)
+         drop-shadow(0 0 6px rgba(80,255,240,.65)) drop-shadow(0 0 28px rgba(60,180,255,.45));
+  opacity:.92;}
+
+/* masked layers share the head's silhouette */
+.holo-sheen,.holo-scan{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:url(../assets/img/turing-holo.webp) center/100% 100% no-repeat;
+          mask:url(../assets/img/turing-holo.webp) center/100% 100% no-repeat;}
+.holo-sheen{background:linear-gradient(115deg,#00ffd5 0%,#5d7bff 22%,#ff4fd8 40%,#ffe86b 58%,#00ffd5 76%,#5d7bff 100%);
+  background-size:300% 300%;mix-blend-mode:color-dodge;opacity:.55;animation:holo-shift 8s linear infinite;}
+.holo-scan{background:repeating-linear-gradient(to bottom,rgba(160,255,250,.22) 0 1px,transparent 1px 4px);
+  mix-blend-mode:screen;opacity:.7;animation:holo-scan 3.5s linear infinite;}
+.holo-head::after{content:'';position:absolute;left:0;right:0;height:18%;top:-20%;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,rgba(120,255,245,.28),transparent);mix-blend-mode:screen;
+  -webkit-mask:url(../assets/img/turing-holo.webp) center/100% 100% no-repeat;mask:url(../assets/img/turing-holo.webp) center/100% 100% no-repeat;
+  animation:holo-sweep 4.5s ease-in-out infinite;}
+
+/* projector beam and base */
+.holo-beam{position:absolute;left:12%;right:12%;top:30%;bottom:9%;pointer-events:none;
+  background:linear-gradient(to top,rgba(70,240,230,.30),rgba(70,200,255,.06) 70%,transparent);
+  clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);filter:blur(6px);animation:holo-beam 3s ease-in-out infinite;}
+.holo-base{position:absolute;left:50%;bottom:6%;width:46%;aspect-ratio:4/1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(90,255,240,.55),rgba(40,120,200,.15) 55%,transparent 70%);
+  box-shadow:0 0 40px rgba(80,240,230,.35);}
+.holo-base::before,.holo-base span{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid rgba(140,255,245,.7);}
+.holo-base span{inset:-18% -14%;border-color:rgba(200,164,72,.55);animation:holo-ring 4s ease-in-out infinite;}
+.holo-caption{position:absolute;left:0;right:0;bottom:0;text-align:center;font-family:'Courier Prime',monospace;font-size:10px;
+  letter-spacing:.28em;color:rgba(140,255,245,.7);text-shadow:0 0 10px rgba(80,240,230,.6);}
+.holo-caption span[data-lang]{display:inline;}
+body.en .holo-caption span[data-lang="pt"],body.pt .holo-caption span[data-lang="en"]{display:none;}
+
+@keyframes holo-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes holo-flicker{0%,100%{opacity:1}31%{opacity:.82}31.5%{opacity:1}62%{opacity:.9}62.4%{opacity:.55}62.8%{opacity:1}}
+@keyframes holo-shift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes holo-scan{from{background-position:0 0}to{background-position:0 40px}}
+@keyframes holo-sweep{0%{top:-20%}60%,100%{top:105%}}
+@keyframes holo-beam{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes holo-ring{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.06);opacity:.4}}
+
+@media(max-width:900px){.holo-stage{width:min(80%,380px);}}
+@media(prefers-reduced-motion:reduce){.holo-head,.holo-sheen,.holo-scan,.holo-head::after,.holo-beam,.holo-base span{animation:none;}}

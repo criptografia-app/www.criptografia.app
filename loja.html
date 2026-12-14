@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="color-scheme" content="only light"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CRIPTOGRAFIA — Loja, Balcão P2P e Colecionáveis · Curitiba</title>
+<meta name="description" content="Loja física em Curitiba: hardware wallets, configuração e recuperação de carteiras, Genesis Card, colecionáveis graduados e balcão P2P."/>
+<link rel="canonical" href="https://www.criptografia.app/loja.html"/>
+<meta property="og:image" content="https://www.criptografia.app/assets/img/card-store.jpg"/>
+<meta name="theme-color" content="#0e1218"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Courier+Prime:wght@400;700&family=Chakra+Petch:wght@400;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/site.css"/>
+<link rel="stylesheet" href="css/home.css"/>
+<link rel="stylesheet" href="css/loja.css"/>
+</head>
+<body class="en">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero-nav">
+  <a class="hero-nav-brand" href="index.html"><picture><source srcset="assets/img/logo-turing.webp" type="image/webp"/><img class="brand-logo" src="assets/img/logo-turing.png" width="40" height="40" alt=""/></picture><span>CRIPTOGRAFIA</span></a>
+  <nav class="hero-nav-links" aria-label="Main">
+    <a href="index.html"><span data-lang="en">Engineering</span><span data-lang="pt">Engenharia</span></a>
+    <a href="#tokendesk"><span data-lang="en">P2P Desk</span><span data-lang="pt">Balcão P2P</span></a>
+    <a href="#store"><span data-lang="en">Store</span><span data-lang="pt">Loja</span></a>
+    <a href="cursos.html"><span data-lang="en">Courses</span><span data-lang="pt">Cursos</span></a>
+    <a href="irpf.html">IRPF</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" id="btn-en" data-set-lang="en">EN</button>
+      <button type="button" class="lang-btn" id="btn-pt" data-set-lang="pt">PT</button>
+    </div>
+    <a class="nav-cta" href="https://wa.me/5548991703924" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <div class="home-hero-copy">
+      <p class="kicker"><span data-lang="en">Physical store · Curitiba &amp; Greater Curitiba · PR</span><span data-lang="pt">Loja física · Curitiba e Região · PR</span></p>
+      <h1><span data-lang="en">Where Bitcoin meets graded collectibles.</span><span data-lang="pt">Onde o Bitcoin encontra os colecionáveis graduados.</span></h1>
+      <p class="lede" data-lang="en">Hardware wallets, wallet setup and recovery, the Genesis Card, certified coins, comics and trading cards, plus a P2P desk for digital assets.</p>
+      <p class="lede" data-lang="pt">Hardware wallets, configuração e recuperação de carteiras, Genesis Card, moedas, quadrinhos e cards certificados, e um balcão P2P de ativos digitais.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/5548991703924?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20visita%20%C3%A0%20loja" target="_blank" rel="noopener"><span data-lang="en">Schedule a visit</span><span data-lang="pt">Agendar visita</span></a>
+        <a class="btn btn-ghost" href="#store"><span data-lang="en">What we sell</span><span data-lang="pt">O que vendemos</span></a>
+      </div>
+    </div>
+    <figure class="home-hero-card">
+      <picture><source srcset="assets/img/card-store.webp" type="image/webp"/>
+        <img src="assets/img/card-store.jpg" width="1342" height="800" alt="CRIPTOGRAFIA banknote-style card with Alan Turing and graded collectibles" fetchpriority="high"/></picture>
+    </figure>
+  </div>
+</section>
+
+<div class="tickers" aria-label="Market ticker">
+  <div class="ticker green"><div class="ticker-track" id="tapeUp"></div></div>
+  <div class="ticker red"><div class="ticker-track" id="tapeDn"></div></div>
+  <div class="ticker gold"><div class="ticker-track" id="tapeGold"></div></div>
+</div>
+
+<section class="section section-ink" id="tokendesk">
+  <div class="container">
+    <div class="token-desk reveal">
+      <div class="td-head">
+        <span class="td-badge"><span class="dot"></span>P2P TOKEN DESK</span>
+        <span class="td-live" data-lang="en">Live Market Rates</span>
+        <span class="td-live" data-lang="pt">Cotações ao Vivo</span>
+      </div>
+      <!-- live LED desk rates (shares the ticker engine) -->
+      <div class="ticker green td-strip"><div class="ticker-track" id="tapeDesk"></div></div>
+      <div class="td-body">
+        <div class="td-copy">
+          <h3 data-lang="en">Buy &amp; sell any token — in person or remotely</h3>
+          <h3 data-lang="pt">Compre &amp; venda qualquer token — presencial ou remoto</h3>
+          <p data-lang="en">We attend clients directly and execute buy/sell orders for any token over WhatsApp at live market rates. For larger amounts, schedule a private in-person desk visit.</p>
+          <p data-lang="pt">Atendemos clientes diretamente e executamos ordens de compra/venda de qualquer token pelo WhatsApp com cotações ao vivo. Para valores maiores, agende uma visita presencial ao balcão.</p>
+          <div class="td-pairs-title" data-lang="en">Top 10 Cross-Chain Pairs</div>
+          <div class="td-pairs-title" data-lang="pt">Top 10 Pares Cross-Chain</div>
+          <div class="td-pairs">
+            <div class="td-pair"><span class="n">01</span><span class="a">BTC</span><span class="x">⇄</span><span class="b">ETH</span></div>
+            <div class="td-pair"><span class="n">02</span><span class="a">ETH</span><span class="x">⇄</span><span class="b">SOL</span></div>
+            <div class="td-pair"><span class="n">03</span><span class="a">BTC</span><span class="x">⇄</span><span class="b">SOL</span></div>
+            <div class="td-pair"><span class="n">04</span><span class="a">ETH</span><span class="x">⇄</span><span class="b">BNB</span></div>
+            <div class="td-pair"><span class="n">05</span><span class="a">USDT</span><span class="x">⇄</span><span class="b">USDC</span></div>
+            <div class="td-pair"><span class="n">06</span><span class="a">ETH</span><span class="x">⇄</span><span class="b">AVAX</span></div>
+            <div class="td-pair"><span class="n">07</span><span class="a">ETH</span><span class="x">⇄</span><span class="b">POL</span></div>
+            <div class="td-pair"><span class="n">08</span><span class="a">SOL</span><span class="x">⇄</span><span class="b">USDC</span></div>
+            <div class="td-pair"><span class="n">09</span><span class="a">BTC</span><span class="x">⇄</span><span class="b">USDT</span></div>
+            <div class="td-pair"><span class="n">10</span><span class="a">ETH</span><span class="x">⇄</span><span class="b">ARB</span></div>
+          </div>
+        </div>
+        <div class="td-actions">
+          <a class="td-wa" href="https://wa.me/5548991703924?text=Ol%C3%A1%2C%20quero%20comprar%2Fvender%20tokens%20no%20P2P%20Token%20Desk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.36.78-.36l.56.01c.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
+            <span class="wt"><b data-lang="en">Trade via WhatsApp</b><b data-lang="pt">Negociar no WhatsApp</b><small>+55 48 99170-3924</small></span>
+          </a>
+          <a class="td-visit" href="https://wa.me/5548991703924?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20visita%20presencial%20ao%20balc%C3%A3o" target="_blank" rel="noopener">
+            <b data-lang="en">Schedule a private visit</b><b data-lang="pt">Agendar visita presencial</b>
+            <small data-lang="en">recommended for larger amounts</small><small data-lang="pt">recomendado para valores maiores</small>
+          </a>
+          <div class="td-note" data-lang="en">Curitiba &amp; Greater Curitiba · PR</div>
+          <div class="td-note" data-lang="pt">Curitiba &amp; Grande Curitiba · PR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper" id="store">
+  <div class="container">
+    <div class="sec-eyebrow reveal" data-lang="en">Physical Store · Curitiba &amp; Greater Curitiba · PR</div>
+    <div class="sec-eyebrow reveal" data-lang="pt">Loja Física · Curitiba &amp; Grande Curitiba · PR</div>
+    <h2 class="sec-title reveal" data-lang="en">P2P Token Desk<br/>&amp; OTC</h2>
+    <h2 class="sec-title reveal" data-lang="pt">P2P Token Desk<br/>&amp; OTC</h2>
+    <div class="sec-rule reveal"></div>
+    <p class="sec-body reveal" data-lang="en">Your local hub for digital asset management, secure crypto hardware, P2P exchange services — and a curated collection of graded collectibles. The only place in the region where blockchain meets certified numismatics, CGC comics, and collector-grade trading cards.</p>
+    <p class="sec-body reveal" data-lang="pt">Seu hub local para gestão de ativos digitais, hardware cripto seguro, câmbio P2P — e uma coleção curada de colecionáveis graduados. O único lugar na região onde blockchain encontra numismática certificada, quadrinhos CGC e cards de coleção.</p>
+
+    <div class="store-grid">
+      <div class="reveal">
+        <div class="store-box-title" data-lang="en">Crypto Services</div>
+        <div class="store-box-title" data-lang="pt">Serviços Cripto</div>
+        <ul class="store-list">
+          <li><span data-lang="en">P2P Exchange (BRL/USD/EUR/ARS)</span><span data-lang="pt">Câmbio P2P (BRL/USD/EUR/ARS)</span></li>
+          <li><span data-lang="en">Hardware Wallets</span><span data-lang="pt">Hardware Wallets</span></li>
+          <li><span data-lang="en">Cold Storage — Paper Wallets</span><span data-lang="pt">Armazenamento Frio</span></li>
+          <li><span data-lang="en">Hot Wallets Setup</span><span data-lang="pt">Configuração Hot Wallets</span></li>
+          <li><span data-lang="en">PVC Genesis Cards (ERC-20)</span><span data-lang="pt">Genesis Cards PVC (ERC-20)</span></li>
+          <li><span data-lang="en">Security Consulting</span><span data-lang="pt">Consultoria de Segurança</span></li>
+          <li><span data-lang="en">Wallet Recovery</span><span data-lang="pt">Recuperação de Wallets</span></li>
+          <li><span data-lang="en">Seed Phrase Recovery</span><span data-lang="pt">Recuperação de Seeds</span></li>
+          <li><span data-lang="en">Wallet Setup &amp; Migration</span><span data-lang="pt">Configuração &amp; Migração</span></li>
+        </ul>
+        <div class="store-box-title" data-lang="en">Graded Collectibles</div>
+        <div class="store-box-title" data-lang="pt">Colecionáveis Graduados</div>
+        <ul class="store-list">
+          <li><span data-lang="en">CGC Graded Comics</span><span data-lang="pt">Quadrinhos Graduados CGC</span></li>
+          <li><span data-lang="en">PCGS / NGC Coins</span><span data-lang="pt">Moedas PCGS / NGC</span></li>
+          <li><span data-lang="en">Graded Action Figures</span><span data-lang="pt">Action Figures Graduados</span></li>
+          <li><span data-lang="en">Certified Trading Cards</span><span data-lang="pt">Cards Certificados</span></li>
+          <li>Pokémon TCG</li>
+          <li><span data-lang="en">Numismatics</span><span data-lang="pt">Numismática</span></li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="genesis">
+          <a href="https://genesiscard.criptografia.net" target="_blank" rel="noopener" class="genesis-kicker"><div data-lang="en">THE GENESIS CARD · LIMITED 1/1000</div></a>
+          <a href="https://genesiscard.criptografia.net" target="_blank" rel="noopener" class="genesis-kicker"><div data-lang="pt">THE GENESIS CARD · EDIÇÃO LIMITADA 1/1000</div></a>
+          <p class="genesis-body" data-lang="en">High-durability PVC cold-storage wallet card — a phygital gacha in a foil-sealed booster pack. Universal ERC-20 wallet that works on any EVM network (Ethereum, Base, Arbitrum, Polygon). Scan the front QR to verify the balance, then rip the tamper-evident foil to sweep the private key. Numbered edition of 1,000.</p>
+          <p class="genesis-body" data-lang="pt">Cartão-carteira de armazenamento frio em PVC de alta durabilidade — um gacha phygital em booster pack lacrado. Carteira ERC-20 universal que funciona em qualquer rede EVM (Ethereum, Base, Arbitrum, Polygon). Escaneie o QR na frente para verificar o saldo e rasgue o lacre metálico para varrer a chave privada. Edição numerada de 1.000.</p>
+          <p class="genesis-tag">RIP · SCAN · SWEEP</p>
+        </div>
+      </div>
+    </div>
+    <div class="divider reveal"><span class="divider-gem">◆</span></div>
+  </div>
+</section>
+<div class="disclaimer"><p class="note" data-lang="en">Market data is for information only and is not investment advice.</p>
+<p class="note" data-lang="pt">Cotações apenas informativas; não constituem recomendação de investimento.</p></div>
+</main>
+
+<footer>
+  <div class="footer-brand">CRIPTOGRAFIA</div>
+  <div class="footer-sub"><span data-lang="en">Curitiba · PR · Brasil · Est. 2023</span><span data-lang="pt">Curitiba · PR · Brasil · Desde 2023</span></div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="index.html"><span data-lang="en">Engineering</span><span data-lang="pt">Engenharia</span></a>
+    <a href="cursos.html"><span data-lang="en">Courses</span><span data-lang="pt">Cursos</span></a>
+    <a href="irpf.html">IRPF</a>
+    <a href="nft.html">NFTs</a>
+    <a href="mailto:info@criptografia.net">info@criptografia.net</a>
+  </nav>
+  <div class="footer-copy">© <span id="year">2026</span> CRIPTOGRAFIA · CNPJ 50.219.248/0001-16 · Marco Matos</div>
+</footer>
+<script src="js/site.js" defer></script>
+<script src="js/ticker.js" defer></script>
+</body>
+</html>
