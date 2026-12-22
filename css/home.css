@@ -172,3 +172,20 @@ body.en .hero-proof span[data-lang="pt"],body.pt .hero-proof span[data-lang="en"
   .entry-banner{padding:22px 18px;}
   .entry-banner .btn{width:100%;text-align:center;}
 }
+
+/* ── Open Source Security Suite (#suite) ─────────────────────────── */
+.suite-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-bottom:28px;}
+.suite-card{display:flex;flex-direction:column;}
+.suite-name{font-family:'Courier Prime',monospace !important;font-size:19px;letter-spacing:.01em;word-break:break-word;}
+.suite-card .card-body{font-size:15px;line-height:1.65;flex:1;}
+.suite-foot{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+.suite-foot .pkg-cta{margin:0;color:var(--gold-l);word-break:break-all;line-height:1.5;}
+.suite-foot .pkg-cta:hover{color:var(--gold-p);}
+.suite-mit{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#6dbf5a;}
+#suite .note{color:rgba(230,215,175,.8);font-size:11px;}
+#suite .note a{color:var(--gold-l);}
+@media(max-width:600px){
+  .suite-grid{grid-template-columns:1fr;}
+  .suite-card{padding:20px 18px;}
+  .suite-card .card-body{font-size:16px;}
+}

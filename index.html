@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/site.css?v=20261222-sec"/>
-<link rel="stylesheet" href="css/home.css?v=20261222-sec"/>
-<link rel="stylesheet" href="css/holo.css?v=20261222-sec"/>
+<link rel="stylesheet" href="css/site.css?v=20261222-suite"/>
+<link rel="stylesheet" href="css/home.css?v=20261222-suite"/>
+<link rel="stylesheet" href="css/holo.css?v=20261222-suite"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"CRIPTOGRAFIA","url":"https://www.criptografia.app/",
  "email":"marco@criptografia.app","sameAs":["https://github.com/criptografia-app","https://github.com/criptografia-app"],"priceRange":"US$400–US$5,000+","telephone":"+55 48 99170-3924","founder":{"@type":"Person","name":"Marco Matos","url":"https://github.com/criptografia-app"},
@@ -38,6 +38,7 @@
   <nav class="hero-nav-links" aria-label="Main">
     <a href="#genesis-card">Genesis Card</a>
     <a href="#security"><span data-lang="en">Security</span><span data-lang="pt">Segurança</span></a>
+    <a href="#suite"><span data-lang="en">Open Source</span><span data-lang="pt">Open Source</span></a>
     <a href="#packages"><span data-lang="en">Packages</span><span data-lang="pt">Pacotes</span></a>
     <a href="#work"><span data-lang="en">Work</span><span data-lang="pt">Projetos</span></a>
     <a href="#process"><span data-lang="en">Process</span><span data-lang="pt">Como funciona</span></a>
@@ -163,8 +164,8 @@
     <div class="cards">
       <article class="card card-ink">
         <h3 class="card-title"><span data-lang="en">Open security Actions</span><span data-lang="pt">Actions de segurança abertas</span></h3>
-        <p class="card-body" data-lang="en"><b>pqc-scan</b> (crypto inventory + harvest-now-decrypt-later report), <b>agent-guardrails</b> (MCP/agent permissions, secrets, egress) and <b>token-usage</b> (cost per agent/PR). Launching on GitHub — free proof before you pay us anything.</p>
-        <p class="card-body" data-lang="pt"><b>pqc-scan</b> (inventário de criptografia + relatório harvest-now-decrypt-later), <b>agent-guardrails</b> (permissões MCP/agentes, secrets, egress) e <b>token-usage</b> (custo por agente/PR). Lançando no GitHub — prova gratuita antes de pagar qualquer coisa.</p>
+        <p class="card-body" data-lang="en"><b>pqc-scan</b> (crypto inventory + harvest-now-decrypt-later report), <b>agent-guardrails</b> (MCP/agent permissions, secrets, egress) and <b>token-usage</b> (cost per agent/PR). Live on GitHub as part of our 10-tool open-source suite below — free proof before you pay us anything.</p>
+        <p class="card-body" data-lang="pt"><b>pqc-scan</b> (inventário de criptografia + relatório harvest-now-decrypt-later), <b>agent-guardrails</b> (permissões MCP/agentes, secrets, egress) e <b>token-usage</b> (custo por agente/PR). No ar no GitHub, parte da nossa suíte open source de 10 ferramentas abaixo — prova gratuita antes de pagar qualquer coisa.</p>
         <a class="pkg-cta" href="https://github.com/criptografia-app" target="_blank" rel="noopener"><span data-lang="en">github.com/criptografia-app →</span><span data-lang="pt">github.com/criptografia-app →</span></a>
       </article>
       <article class="card card-ink">
@@ -189,6 +190,122 @@
     </div>
     <p class="note" data-lang="en">Bitcoin custody, minting and node packages below remain available — they are the proof of craft behind the security work.</p>
     <p class="note" data-lang="pt">Os pacotes de custódia, mint e nós Bitcoin abaixo continuam disponíveis — são a prova de ofício por trás do trabalho de segurança.</p>
+  </div>
+</section>
+
+<!-- ══ OPEN SOURCE SECURITY SUITE ══ -->
+<section class="section section-green" id="suite">
+  <div class="container">
+    <p class="sec-eyebrow" data-lang="en">Open source · MIT · free proof before you pay us anything</p>
+    <p class="sec-eyebrow" data-lang="pt">Código aberto · MIT · prova gratuita antes de pagar qualquer coisa</p>
+    <h2 class="sec-title"><span data-lang="en">The Open Source<br/>Security Suite.</span><span data-lang="pt">A Suíte de Segurança<br/>Open Source.</span></h2>
+    <div class="sec-rule"></div>
+    <p class="sec-body" data-lang="en">Ten tools we built and run ourselves, published under github.com/criptografia-app: post-quantum inventory and migration, guardrails and audits for AI agents, token-cost control and cold-storage safety. Clone them, run them in CI, read every line — then talk to us about the US$400 diagnosis when you want a human on it.</p>
+    <p class="sec-body" data-lang="pt">Dez ferramentas que construímos e usamos, publicadas em github.com/criptografia-app: inventário e migração pós-quântica, guardrails e auditorias para agentes de IA, controle de custo de tokens e segurança de cold storage. Clone, rode no CI, leia cada linha — depois fale conosco sobre o diagnóstico de US$400 quando quiser um humano nisso.</p>
+    <div class="cards suite-grid">
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Post-quantum · Action + CLI</span><span data-lang="pt">Pós-quântico · Action + CLI</span></p>
+        <h3 class="card-title suite-name">pqc-scan</h3>
+        <p class="card-body" data-lang="en">Find RSA/ECDSA in your codebase and get a crypto inventory (CBOM) scored against the 2030/2035 NIST deadlines.</p>
+        <p class="card-body" data-lang="pt">Encontre RSA/ECDSA no seu código e receba um inventário criptográfico (CBOM) avaliado contra os prazos NIST de 2030/2035.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/pqc-scan" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Agent security · Action</span><span data-lang="pt">Segurança de agentes · Action</span></p>
+        <h3 class="card-title suite-name">agent-guardrails</h3>
+        <p class="card-body" data-lang="en">Scan agent and MCP configs for leaked secrets, risky permissions and uncontrolled egress — secrets redacted in the report.</p>
+        <p class="card-body" data-lang="pt">Escaneie configs de agentes e MCP atrás de secrets vazados, permissões arriscadas e egress sem controle — secrets redigidos no relatório.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/agent-guardrails" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Agent security · Audit</span><span data-lang="pt">Segurança de agentes · Auditoria</span></p>
+        <h3 class="card-title suite-name">mcp-audit</h3>
+        <p class="card-body" data-lang="en">Audit your MCP servers and get a risk score with concrete fixes, before an agent trusts them in production.</p>
+        <p class="card-body" data-lang="pt">Audite seus servidores MCP e receba um score de risco com correções concretas, antes de um agente confiar neles em produção.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/mcp-audit" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Red team · Authorized only</span><span data-lang="pt">Red team · Somente autorizado</span></p>
+        <h3 class="card-title suite-name">agent-pentest</h3>
+        <p class="card-body" data-lang="en">Authorized pentest kit for your own agents: localhost-only targets, signed scope and rules of engagement included.</p>
+        <p class="card-body" data-lang="pt">Kit de pentest autorizado para os seus próprios agentes: alvos só em localhost, escopo assinado e regras de engajamento inclusos.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/agent-pentest" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">FinOps · Action + CLI</span><span data-lang="pt">FinOps · Action + CLI</span></p>
+        <h3 class="card-title suite-name">token-usage</h3>
+        <p class="card-body" data-lang="en">LLM token cost per PR and per agent, with a budget gate that fails CI before the bill surprises you.</p>
+        <p class="card-body" data-lang="pt">Custo de tokens LLM por PR e por agente, com trava de orçamento que falha o CI antes da fatura surpreender você.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/token-usage" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Agent security · Tests</span><span data-lang="pt">Segurança de agentes · Testes</span></p>
+        <h3 class="card-title suite-name">prompt-injection-suite</h3>
+        <p class="card-body" data-lang="en">15 canary prompt-injection cases plus a scoring runner to prove your agent defenses actually hold.</p>
+        <p class="card-body" data-lang="pt">15 casos canário de prompt injection e um runner com score para provar que as defesas do seu agente realmente seguram.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/prompt-injection-suite" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Policy engine · Fail-closed</span><span data-lang="pt">Motor de políticas · Fail-closed</span></p>
+        <h3 class="card-title suite-name">private-desk-lite</h3>
+        <p class="card-body" data-lang="en">Fail-closed policy engine for agent actions: allow, escalate to a human, or deny. No keys, no custody.</p>
+        <p class="card-body" data-lang="pt">Motor de políticas fail-closed para ações de agentes: permitir, escalar para um humano ou negar. Sem chaves, sem custódia.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/private-desk-lite" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Post-quantum · Roadmap</span><span data-lang="pt">Pós-quântico · Roadmap</span></p>
+        <h3 class="card-title suite-name">pqc-roadmap</h3>
+        <p class="card-body" data-lang="en">Turn a crypto inventory into a CBOM plus a written post-quantum migration roadmap your team can execute.</p>
+        <p class="card-body" data-lang="pt">Transforme um inventário criptográfico em CBOM e um roadmap escrito de migração pós-quântica que seu time consegue executar.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/pqc-roadmap" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">SecOps · Dashboard demo</span><span data-lang="pt">SecOps · Demo de painel</span></p>
+        <h3 class="card-title suite-name">secops-panel</h3>
+        <p class="card-body" data-lang="en">Static SecOps panel demo for agent security posture — clearly labeled demo data, no backend, no tracking.</p>
+        <p class="card-body" data-lang="pt">Demo estática de painel SecOps para postura de segurança de agentes — dados de demonstração rotulados, sem backend, sem tracking.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/secops-panel" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+      <article class="card card-green suite-card">
+        <p class="card-sub"><span data-lang="en">Cold storage · Guides EN/PT</span><span data-lang="pt">Cold storage · Guias EN/PT</span></p>
+        <h3 class="card-title suite-name">genesis-card-kit</h3>
+        <p class="card-body" data-lang="en">Guides and a safety checklist validator for sealed Genesis Cards. It refuses key-shaped input — by design.</p>
+        <p class="card-body" data-lang="pt">Guias e um validador de checklist de segurança para Genesis Cards lacrados. Ele recusa entrada com cara de chave — por design.</p>
+        <div class="suite-foot">
+          <a class="pkg-cta" href="https://github.com/criptografia-app/genesis-card-kit" target="_blank" rel="noopener"><span data-lang="en">View on GitHub →</span><span data-lang="pt">Ver no GitHub →</span></a>
+          <span class="suite-mit">MIT · <span data-lang="en">open source</span><span data-lang="pt">código aberto</span></span>
+        </div>
+      </article>
+    </div>
+    <p class="note" data-lang="en">All 10 repositories are MIT-licensed and live at <a href="https://github.com/criptografia-app" target="_blank" rel="noopener">github.com/criptografia-app</a>. Want these wired into your stack, or a written diagnosis first? <a href="mailto:marco@criptografia.app?subject=Open%20Source%20Security%20Suite%20%E2%80%94%20CRIPTOGRAFIA">marco@criptografia.app</a></p>
+    <p class="note" data-lang="pt">Os 10 repositórios têm licença MIT e estão em <a href="https://github.com/criptografia-app" target="_blank" rel="noopener">github.com/criptografia-app</a>. Quer isso integrado à sua stack, ou um diagnóstico escrito primeiro? <a href="mailto:marco@criptografia.app?subject=Su%C3%ADte%20de%20Seguran%C3%A7a%20Open%20Source%20%E2%80%94%20CRIPTOGRAFIA">marco@criptografia.app</a></p>
   </div>
 </section>
 
@@ -493,6 +610,6 @@
   <a class="mobile-cta-wa" href="https://wa.me/5548991703924?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20conversa%20de%2030%20minutos" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 
-<script src="js/site.js?v=20261222-sec" defer></script>
+<script src="js/site.js?v=20261222-suite" defer></script>
 </body>
 </html>
