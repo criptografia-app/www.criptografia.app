@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe · CRIPTOGRAFIA — seu cofre multi-assinado</title>
+<meta name="description" content="Crie sua Safe multisig com Genesis Cards: guia passo a passo e assistente de configuração. Suas chaves nunca saem do seu controle.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#160a14;color:#fff;line-height:1.55}
+.wrap{max-width:980px;margin:auto;padding:28px 20px 56px}.eyebrow{color:#ff7ac6;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:10px 0}h2{color:#ff7ac6;margin-top:40px}
+.lead{font-size:18px;opacity:.92;max-width:680px}.btn{display:inline-block;background:#ff2e9a;color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;border:1px solid #ff7ac6;color:#ff7ac6}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#24101f;border:1px solid #ff2e9a;border-radius:16px;padding:20px}.card b{color:#ff7ac6}
+.warn{background:#2a1608;border:1px solid #f7931a;border-radius:14px;padding:16px;margin:24px 0}
+label{display:block;margin:14px 0 6px;font-weight:700}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ff7ac6;background:#160a14;color:#fff;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}small{opacity:.8}#summary{white-space:pre-wrap;background:#0d0510;border-radius:12px;padding:16px;margin-top:16px;display:none}
+video{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:14px;background:#fff}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Safe · CRIPTOGRAFIA</p>
+<h1>Seu cofre multi-assinado, sem banco no meio.</h1>
+<p class="lead">Com Genesis Cards lacrados como donos da sua Safe: perder um cartão não perde seu dinheiro, e nenhum cartão sozinho move os fundos. Guia + assistente abaixo — a criação final acontece no app oficial da Safe, com a sua carteira.</p>
+<div class="row"><a class="btn" href="#criar">Criar minha Safe</a><a class="btn ghost" href="https://criptografia.app/#genesis-card">Comprar Genesis Card · R$49,90</a></div>
+
+<div class="warn"><b>Nunca digite sua chave privada em site nenhum</b> — nem aqui. Esta página não pede, não recebe e não guarda chaves. Quem tem o cartão lacrado, tem a chave: guarde como dinheiro vivo.</div>
+
+<h2>Como funciona</h2>
+<div class="grid">
+<div class="card"><b>1 · Instale o MetaMask</b><p>Baixe o app oficial, crie sua conta e guarde a frase de recuperação offline.</p></div>
+<div class="card"><b>2 · Importe seus Genesis Cards</b><p>Abra o lacre só na hora de usar, importe cada cartão como conta separada no MetaMask.</p></div>
+<div class="card"><b>3 · Crie a Safe</b><p>Adicione os endereços públicos dos cartões como donos (owners) e escolha quantas assinaturas movem fundos — ex.: 2 de 3.</p></div>
+<div class="card"><b>4 · Guarde os cartões separados</b><p>Um em casa, um com pessoa de confiança, um fora de casa. Perder um não trava nem libera o cofre.</p></div>
+</div>
+
+<h2 id="criar">Assistente de configuração</h2>
+<p>Monte aqui a configuração e leve pronta pro app oficial da Safe.</p>
+<label>Rede</label>
+<select id="net"><option>Base</option><option>Ethereum</option><option>Polygon</option><option>Arbitrum</option><option>Optimism</option></select>
+<label>Endereços públicos dos donos (um por linha — só endereço 0x, nunca chave)</label>
+<input id="o1" placeholder="Dono 1 · 0x..."><input id="o2" placeholder="Dono 2 · 0x..." style="margin-top:8px"><input id="o3" placeholder="Dono 3 · 0x... (opcional)" style="margin-top:8px">
+<label>Assinaturas necessárias</label>
+<select id="thr"><option value="2">2 assinaturas (recomendado p/ 3 donos)</option><option value="1">1 assinatura</option><option value="3">3 assinaturas</option></select>
+<div class="row"><button class="btn" onclick="montar()">Montar resumo</button>
+<a class="btn ghost" target="_blank" rel="noopener" href="https://app.safe.global/new-safe/create">Abrir criação no app oficial da Safe →</a></div>
+<div id="summary"></div>
+<p><small>Você paga só a taxa de rede da criação. A CRIPTOGRAFIA não custodia fundos nem chaves. Precisa de ajuda? <a style="color:#ff7ac6" href="https://wa.me/5548991703924?text=Quero%20ajuda%20pra%20criar%20minha%20Safe">WhatsApp</a> · <a style="color:#ff7ac6" href="mailto:marco@criptografia.app">marco@criptografia.app</a></small></p>
+</div>
+<script>
+function montar(){const os=[o1,o2,o3].map(e=>e.value.trim()).filter(Boolean);
+const bad=os.filter(a=>!/^0x[0-9a-fA-F]{40}$/.test(a));
+const s=document.getElementById('summary');s.style.display='block';
+if(bad.length){s.textContent='⚠️ Endereço inválido: '+bad.join(', ')+'\nEndereço público tem 42 caracteres e começa com 0x. Nunca cole chave privada.';return}
+if(os.length<2){s.textContent='Adicione pelo menos 2 donos pra fazer sentido multi-assinado.';return}
+s.textContent='Sua Safe\nRede: '+net.value+'\nDonos ('+os.length+'):\n'+os.map((a,i)=>(i+1)+'. '+a).join('\n')+'\nAssinaturas necessárias: '+thr.value+' de '+os.length+'\n\nAgora abra o app oficial da Safe, conecte o MetaMask do Dono 1, cole esses endereços e confirme. Guarde os cartões em lugares separados.'}
+</script></body></html>
