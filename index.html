@@ -98,7 +98,20 @@ body.reduced .orb .core{animation:none}
 .subtitle{min-height:3.2em;max-width:640px;text-align:center;font-size:clamp(17px,2.6vw,22px);
   line-height:1.5;font-style:italic;color:var(--ink);margin:6px 16px 4px;
   text-shadow:0 0 14px var(--glow)}
-.tagline{letter-spacing:.34em;font-size:12px;color:var(--muted);text-align:center;margin:2px 0 18px}
+/* neon sign — SOBERANIA É ARQUITETURA */
+.tagline{letter-spacing:.42em;text-indent:.42em;font-size:clamp(15px,2.6vw,21px);
+  color:var(--ink);text-align:center;margin:10px 12px 22px;white-space:nowrap;
+  text-shadow:0 0 2px #fff,0 0 6px var(--phosphor),0 0 14px var(--phosphor),
+    0 0 28px var(--glow),0 0 52px var(--glow),0 0 84px var(--glow);
+  animation:neon-flicker 7s linear infinite}
+@keyframes neon-flicker{
+  0%,100%{opacity:1}
+  3%{opacity:.86}4%{opacity:1}
+  41%{opacity:1}42%{opacity:.72}43%{opacity:1}44%{opacity:.9}45%{opacity:1}
+  78%{opacity:1}79%{opacity:.82}80%{opacity:1}}
+body.reduced .tagline{animation:none}
+@media (prefers-reduced-motion:reduce){.tagline{animation:none}}
+@media (max-width:640px){.tagline{letter-spacing:.3em;text-indent:.3em;white-space:normal}}
 .listen{font-size:16px;letter-spacing:.24em;color:var(--phosphor);
   border-bottom:1px solid var(--phosphor);padding:8px 6px}
 .listen:hover{text-shadow:0 0 12px var(--glow)}
