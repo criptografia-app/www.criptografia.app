@@ -26,7 +26,13 @@ a{color:var(--phosphor)}
 .topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;
   align-items:center;padding:14px 20px;z-index:30;font-size:13px;letter-spacing:.18em}
 .topbar .brand{letter-spacing:.42em;font-size:14px}
-.toggles{display:flex;gap:18px}
+.toggles{display:flex;gap:18px;align-items:center}
+.swatches{display:flex;gap:7px;align-items:center}
+.swatch{width:17px;height:17px;padding:0;border:1px solid rgba(255,255,255,.35);opacity:.45;transition:opacity .2s,box-shadow .2s,transform .2s}
+.swatch-green{background:#3dff6e}.swatch-amber{background:#ffb000}
+.swatch:hover{opacity:.85}
+.swatch.on{opacity:1;box-shadow:0 0 10px currentColor;transform:scale(1.14);border-color:#fff}
+.swatch-green{color:#3dff6e}.swatch-amber{color:#ffb000}
 .toggles button{letter-spacing:.18em;font-size:12px;color:var(--muted);padding:4px 2px;
   border-bottom:1px solid transparent}
 .toggles button.on{color:var(--phosphor);border-bottom-color:var(--phosphor)}
@@ -34,7 +40,11 @@ a{color:var(--phosphor)}
 /* stage */
 .stage{position:relative;min-height:100vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:56px 8px 28px}
-.orbit-wrap{position:relative;width:min(97vmin,940px);height:min(97vmin,940px)}
+.orbit-wrap{position:relative;width:min(97vmin,940px);height:min(97vmin,940px);touch-action:none;cursor:grab}
+body.orbit-dragging{cursor:grabbing}
+body.orbit-dragging .orb .synopsis{opacity:0!important}
+.soundbtn{font-size:19px;padding:7px 9px;border:1px solid var(--phosphor-dim);border-radius:50%;width:42px;height:42px;line-height:1;opacity:.75}
+.soundbtn.on{opacity:1;box-shadow:0 0 14px var(--glow)}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .turing{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
   width:90%;mix-blend-mode:screen;pointer-events:none;
@@ -142,7 +152,7 @@ footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--
 <header class="topbar">
   <div class="brand">CRIPTOGRAFIA</div>
   <div class="toggles">
-    <button id="btn-amber" aria-pressed="false">ÂMBAR</button>
+    <span class="swatches" role="group" aria-label="Cor / Color"><button class="swatch swatch-green on" id="sw-green" aria-label="Verde / Green" aria-pressed="true" title="Verde"></button><button class="swatch swatch-amber" id="sw-amber" aria-label="Âmbar / Amber" aria-pressed="false" title="Âmbar"></button></span>
     <button id="btn-lang" aria-pressed="false">EN</button>
   </div>
 </header>
@@ -160,7 +170,7 @@ footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--
 
   <p class="subtitle" id="subtitle"></p>
   <p class="tagline" id="tagline">SOBERANIA É ARQUITETURA</p>
-  <div class="nav-controls"><button class="navbtn" id="btn-prev" aria-label="Anterior">←</button><button class="listen" id="btn-listen">▶ OUVIR O TURING</button><button class="navbtn" id="btn-next" aria-label="Próximo">→</button><button class="skip" id="btn-skip">PULAR →</button></div>
+  <div class="nav-controls"><button class="navbtn" id="btn-prev" aria-label="Anterior">←</button><button class="listen" id="btn-listen">▶ OUVIR O TURING</button><button class="navbtn" id="btn-next" aria-label="Próximo">→</button><button class="soundbtn" id="btn-sound" aria-label="Som desligado" aria-pressed="false" title="Som">🔇</button><button class="skip" id="btn-skip">PULAR →</button></div>
   <p class="hint" id="hint">toque num globo de luz para expandir · Curitiba, Brasil</p>
   <p class="status" id="status" role="status"></p>
 </main>
@@ -254,13 +264,14 @@ const OUTRO = {
   en:"Tap an orb, or ask for a diagnosis. Sovereignty is architecture."};
 const UI = {
   pt:{listen:"▶ OUVIR O TURING", listening:"❚❚ PAUSAR", resume:"▶ CONTINUAR", tagline:"SOBERANIA É ARQUITETURA",
-      hint:"toque na tela para avançar · mouse num globo para sinopse · Curitiba, Brasil",
+      hint:"arraste para girar · clique num orbe para ouvir · clique de novo para abrir · Curitiba, Brasil",
       cta:"PEDIR DIAGNÓSTICO → marco@criptografia.app", close:"← VOLTAR À ÓRBITA", amber:"ÂMBAR", lang:"EN", skip:"PULAR →"},
   en:{listen:"▶ HEAR TURING", listening:"❚❚ PAUSE", resume:"▶ RESUME", tagline:"SOVEREIGNTY IS ARCHITECTURE",
-      hint:"tap screen to advance · hover an orb for synopsis · Curitiba, Brazil",
+      hint:"drag to spin · click an orb to hear it · click again to open · Curitiba, Brazil",
       cta:"REQUEST A DIAGNOSIS → marco@criptografia.app", close:"← BACK TO ORBIT", amber:"AMBER", lang:"PT", skip:"SKIP →"}};
 
 let lang = "pt", amber = false, speaking = false, paused = false, timers = [];
+let soundOn = false, loopMode = false; // som desligado por padrão; só fala se ligar
 const $ = id => document.getElementById(id);
 const orbit = $("orbit"), lines = $("lines"), subtitle = $("subtitle");
 const orbEls = {};
@@ -273,13 +284,16 @@ for (const p of PRODUCTS){
   b.className = "orb born"; b.id = "orb-" + p.id;
   b.setAttribute("aria-label", p.label.pt);
   b.innerHTML = '<span class="core"></span><span class="label"></span><span class="synopsis"></span>';
-  b.addEventListener("click", () => {
-    // Mobile: first tap shows synopsis, second tap expands.
-    if (matchMedia("(hover: none)").matches && !b.classList.contains("show-syn")){
-      document.querySelectorAll(".orb.show-syn").forEach(o => o.classList.remove("show-syn"));
-      b.classList.add("show-syn"); return;
-    }
-    openPanel(p);
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (suppressOrbClick){ suppressOrbClick = false; return; } // foi arrasto, não clique
+    const idx = PRODUCTS.indexOf(p) + 1; // passo da fala deste produto
+    // Segundo clique no orbe que já está falando/mostrando: abre o painel.
+    if (speaking && stepIndex === idx && b.classList.contains("current")){ openPanel(p); return; }
+    document.querySelectorAll(".orb.show-syn").forEach(o => o.classList.remove("show-syn"));
+    b.classList.add("show-syn");
+    loopMode = true; // fala este e continua os outros, em loop
+    gotoStep(idx); // com som desligado, runStep só legenda (sem áudio)
   });
   orbit.appendChild(b);
   orbEls[p.id] = b;
@@ -293,10 +307,10 @@ function renderLabels(){
   $("tagline").textContent = UI[lang].tagline;
   $("hint").textContent = UI[lang].hint;
   $("btn-listen").textContent = speaking ? UI[lang].listening : (paused ? UI[lang].resume : UI[lang].listen);
-  $("btn-amber").textContent = UI[lang].amber;
   $("btn-lang").textContent = UI[lang].lang;
   $("btn-skip").textContent = UI[lang].skip;
   $("btn-skip").classList.toggle("on", speaking);
+  if ($("btn-sound")) renderSound();
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
 }
 
@@ -316,16 +330,33 @@ function paintLines(){
   const c = amber ? "#a87300" : "#1d9e42";
   for (const p of PRODUCTS) lineEls[p.id].setAttribute("stroke", c);
 }
-let t0 = performance.now();
+let t0 = performance.now(), lastFrame = performance.now();
+let orbitAngle = 0, orbitVel = 0, orbitSnap = null, orbitHoldUntil = 0;
+let dragging = false, dragMoved = false, suppressOrbClick = false;
+let dragLastA = 0, dragLastT = 0, dragVel = 0;
 function frame(now){
   const rect = orbit.getBoundingClientRect();
   const cx = rect.width/2, cy = rect.height/2;
   const rx = rect.width*0.46, ry = rect.height*0.44;
-  const t = (now - t0)/1000;
+  const dt = Math.min(0.05, (now - lastFrame)/1000); lastFrame = now;
   const reduced = document.body.classList.contains("reduced");
+  if (!dragging && !reduced){
+    if (Math.abs(orbitVel) > 1){ // inércia do arrasto
+      orbitAngle += orbitVel * dt;
+      orbitVel *= Math.pow(0.12, dt); // atrito
+      if (Math.abs(orbitVel) <= 12){ orbitVel = 0;
+        orbitSnap = Math.round(orbitAngle/60)*60; } // encaixa no alinhamento
+    } else if (orbitSnap !== null){
+      const d = orbitSnap - orbitAngle;
+      orbitAngle += d * Math.min(1, dt*7);
+      if (Math.abs(d) < 0.05){ orbitAngle = orbitSnap; orbitSnap = null; orbitHoldUntil = now + 2500; }
+    } else if (now > orbitHoldUntil){
+      orbitAngle += 4 * dt; // rotação lenta de fundo
+    }
+  }
   lines.setAttribute("viewBox", "0 0 " + rect.width + " " + rect.height);
   for (const p of PRODUCTS){
-    const a = (p.angle + (reduced ? 0 : t*4)) * Math.PI/180;
+    const a = (p.angle + (reduced ? 0 : orbitAngle)) * Math.PI/180;
     const x = cx + Math.cos(a)*rx, y = cy + Math.sin(a)*ry*0.92;
     orbEls[p.id].style.transform =
       "translate(" + (x-cx) + "px," + (y-cy) + "px)";
@@ -338,6 +369,45 @@ function frame(now){
 }
 paintLines();
 requestAnimationFrame(frame);
+
+/* arrastar para girar a órbita (mouse + touch), com inércia e encaixe */
+function pointerAngle(e){
+  const r = orbit.getBoundingClientRect();
+  return Math.atan2(e.clientY - (r.top + r.height/2), e.clientX - (r.left + r.width/2)) * 180/Math.PI;
+}
+orbit.addEventListener("pointerdown", e => {
+  if (e.button !== undefined && e.button !== 0) return;
+  dragging = true; dragMoved = false; dragVel = 0;
+  dragLastA = pointerAngle(e); dragLastT = performance.now();
+  orbitVel = 0; orbitSnap = null;
+});
+addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const a = pointerAngle(e);
+  let d = a - dragLastA;
+  if (d > 180) d -= 360; if (d < -180) d += 360;
+  const now = performance.now(), dt = Math.max(1, now - dragLastT)/1000;
+  if (Math.abs(d) > 0.4) dragMoved = true;
+  if (dragMoved){
+    orbitAngle += d;
+    dragVel = 0.75*dragVel + 0.25*(d/dt);
+    document.body.classList.add("orbit-dragging");
+  }
+  dragLastA = a; dragLastT = now;
+});
+function endDrag(){
+  if (!dragging) return;
+  dragging = false;
+  document.body.classList.remove("orbit-dragging");
+  if (dragMoved){
+    suppressOrbClick = true;
+    setTimeout(() => suppressOrbClick = false, 350);
+    orbitVel = Math.max(-540, Math.min(540, dragVel));
+    if (Math.abs(orbitVel) <= 12){ orbitVel = 0; orbitSnap = Math.round(orbitAngle/60)*60; }
+  }
+}
+addEventListener("pointerup", endDrag);
+addEventListener("pointercancel", endDrag);
 
 /* speech — iOS Safari hardening.
    Root causes of "não está falando": voices load async (getVoices()
@@ -355,7 +425,7 @@ let audioEl = null, stepIndex = -1, scriptGen = 0, keepAlive = null;
 function setStatus(msg){ $("status").textContent = msg || ""; }
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopSpeech(){
-  speaking = false; paused = false; stepIndex = -1; scriptGen++;
+  speaking = false; paused = false; stepIndex = -1; scriptGen++; loopMode = false;
   clearTimers();
   if (audioEl){ audioEl.pause(); audioEl.removeAttribute("src"); audioEl.load(); }
   mouthSpeaking = false; mouthTarget = 0;
@@ -370,20 +440,28 @@ function runStep(gen){
   if (!speaking || gen !== scriptGen) return;
   const steps = scriptSteps();
   if (stepIndex >= steps.length){
-    speaking = false; paused = false; stepIndex = -1; mouthSpeaking = false; mouthTarget = 0;
-    renderLabels(); return;
+    if (loopMode){ stepIndex = 0; } // continua falando os outros, pra sempre
+    else { speaking = false; paused = false; stepIndex = -1; mouthSpeaking = false; mouthTarget = 0;
+      renderLabels(); return; }
   }
   const s = steps[stepIndex];
   document.querySelectorAll(".orb.current").forEach(o => o.classList.remove("current"));
   if (s.orb){ born.add(s.orb); orbEls[s.orb].classList.add("born","current"); }
   subtitle.textContent = s.text;
-  setStatus((lang === "pt" ? "falando " : "speaking ") + (stepIndex+1) + "/" + steps.length +
-            (lang === "pt" ? " · voz masculina" : " · male voice"));
+  setStatus((soundOn ? (lang === "pt" ? "falando " : "speaking ") : (lang === "pt" ? "legenda " : "subtitles ")) +
+            (stepIndex+1) + "/" + steps.length +
+            (soundOn ? (lang === "pt" ? " · voz masculina" : " · male voice") : " · 🔇"));
   let done = false;
   // Advance ONLY when audio actually ends (+350ms breath). The old
   // text-length timer cut lines short (Genesis PT lost ~1s).
   const finish = () => { if (!done && gen === scriptGen){ done = true;
     timers.push(setTimeout(() => { if (gen === scriptGen){ stepIndex++; runStep(gen); } }, 350)); } };
+  if (!soundOn){ // sem som: só legenda, sequência continua em silêncio
+    mouthSpeaking = false; mouthTarget = 0;
+    if (audioEl) audioEl.pause();
+    timers.push(setTimeout(finish, Math.min(8000, Math.max(3500, s.text.length * 70))));
+    return;
+  }
   mouthSpeaking = true; mouthStart = performance.now();
   if (!audioEl) audioEl = new Audio();
   audioEl.src = AUDIO_DATA[lang + "-" + AUDIO_FILES[stepIndex]];
@@ -399,7 +477,8 @@ function runStep(gen){
 }
 function gotoStep(n){
   const steps = scriptSteps();
-  stepIndex = Math.max(0, Math.min(steps.length - 1, n));
+  stepIndex = loopMode ? ((n % steps.length) + steps.length) % steps.length
+                       : Math.max(0, Math.min(steps.length - 1, n));
   speaking = true; paused = false; scriptGen++; clearTimers();
   if (audioEl) audioEl.pause();
   renderLabels(); runStep(scriptGen);
@@ -410,8 +489,23 @@ function pauseSpeech(){
   if (audioEl) audioEl.pause();
   mouthSpeaking = false; mouthTarget = 0; renderLabels();
 }
+function renderSound(){
+  const b = $("btn-sound");
+  b.textContent = soundOn ? "🔊" : "🔇";
+  b.classList.toggle("on", soundOn);
+  b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  b.setAttribute("aria-label", soundOn ? (lang==="pt"?"Som ligado":"Sound on") : (lang==="pt"?"Som desligado":"Sound off"));
+}
+$("btn-sound").addEventListener("click", e => {
+  e.stopPropagation();
+  soundOn = !soundOn; renderSound();
+  if (speaking && stepIndex >= 0) gotoStep(stepIndex); // religa/desliga na linha atual
+  else if (soundOn && paused && stepIndex >= 0) gotoStep(stepIndex);
+});
 function playScript(){
-  if (speaking){ pauseSpeech(); return; }
+  if (!soundOn){ soundOn = true; renderSound(); } // apertou ouvir = quer som
+  if (speaking && audioEl && !audioEl.paused){ pauseSpeech(); return; }
+  if (speaking){ gotoStep(stepIndex); return; } // estava em legenda silenciosa
   if (paused && stepIndex >= 0){ gotoStep(stepIndex); return; }
   gotoStep(0);
 }
@@ -419,6 +513,7 @@ $("btn-listen").addEventListener("click", playScript);
 $("btn-next").addEventListener("click", e => { e.stopPropagation(); gotoStep(stepIndex + 1); });
 $("btn-prev").addEventListener("click", e => { e.stopPropagation(); gotoStep(stepIndex - 1); });
 document.querySelector(".stage").addEventListener("click", e => {
+  if (suppressOrbClick) return; // foi arrasto da órbita
   if (e.target.closest("button,a,.panel,.topbar")) return;
   gotoStep(stepIndex + 1);
 });
@@ -498,14 +593,19 @@ addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
    video, never touches speech or orbs. Language touches ONLY labels
    and, if mid-speech, restarts the current step in the new language;
    born orbs/glow persist in any toggle order, repeatedly. */
-$("btn-amber").addEventListener("click", () => {
-  amber = !amber;
+function setColor(toAmber){
+  if (amber === toAmber) return;
+  amber = toAmber;
   document.body.classList.toggle("amber", amber);
-  $("btn-amber").classList.toggle("on", amber);
-  $("btn-amber").setAttribute("aria-pressed", amber);
+  $("sw-green").classList.toggle("on", !amber);
+  $("sw-amber").classList.toggle("on", amber);
+  $("sw-green").setAttribute("aria-pressed", !amber);
+  $("sw-amber").setAttribute("aria-pressed", amber);
   paintLines();
   loadBust();
-});
+}
+$("sw-green").addEventListener("click", () => setColor(false));
+$("sw-amber").addEventListener("click", () => setColor(true));
 $("btn-lang").addEventListener("click", () => {
   lang = lang === "pt" ? "en" : "pt";
   $("btn-lang").classList.toggle("on", lang === "en");
