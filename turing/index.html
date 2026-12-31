@@ -151,8 +151,8 @@ footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--
 .scanlines{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.45;
  background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px)}
 </style>
-</head>
-<body>
+<script>try{var _t=localStorage.getItem('criptografia-theme')||(localStorage.getItem('cons-amber')==='1'?'amber':null);var _l=localStorage.getItem('criptografia-lang')||localStorage.getItem('cons-lang');if(_t==='amber')document.documentElement.classList.add('amber');if(_l==='en')document.documentElement.classList.add('en');}catch(e){}</script></head>
+<body><script>try{if(document.documentElement.classList.contains('amber'))document.body.classList.add('amber');if(document.documentElement.classList.contains('en'))document.body.classList.add('en');}catch(e){}</script>
 <header class="topbar">
   <div class="brand">CRIPTOGRAFIA</div>
   <div class="toggles">
@@ -602,7 +602,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
    born orbs/glow persist in any toggle order, repeatedly. */
 function setColor(toAmber){
   if (amber === toAmber) return;
-  amber = toAmber;
+  amber = toAmber; try{localStorage.setItem('criptografia-theme',amber?'amber':'green')}catch(e){}
   document.body.classList.toggle("amber", amber);
   $("sw-green").classList.toggle("on", !amber);
   $("sw-amber").classList.toggle("on", amber);
@@ -613,7 +613,7 @@ function setColor(toAmber){
 }
 $("sw-green").addEventListener("click", () => setColor(false));
 $("sw-amber").addEventListener("click", () => setColor(true));
-function setLang(to){
+function setLang(to){ try{localStorage.setItem('criptografia-lang',to)}catch(e){}
   if (lang === to) return;
   lang = to;
   renderLabels();
@@ -633,6 +633,7 @@ function setLang(to){
 }
 $("flag-pt").addEventListener("click", () => setLang("pt"));
 $("flag-en").addEventListener("click", () => setLang("en"));
+try{var _st=localStorage.getItem("criptografia-theme");if(_st==="amber")setColor(true);var _sl=localStorage.getItem("criptografia-lang");if(_sl==="en")setLang("en");}catch(e){}
 
 /* orbs are born as Turing speaks each service (see playScript) */
 
@@ -761,5 +762,5 @@ $("btn-listen").addEventListener("click", () => { revealStart = performance.now(
 
 renderLabels();
 </script>
-</body>
+<script>try{setColor(document.body.classList.contains('amber'));setLang(document.body.classList.contains('en'));}catch(e){}</script></body>
 </html>
