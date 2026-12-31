@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consensus — Consensus · CRIPTOGRAFIA</title>
+<meta name="description" content="Consensus by CRIPTOGRAFIA — humanos decidem, gates de IA julgam o contexto: assembleias, reuniões e contratos com quórum e trilha auditável.">
+<link rel="canonical" href="https://www.criptografia.app/consensus/">
+<style>
+:root{--phos:#3dff73;--phos-dim:#1d9e46;--bg:#020604;--panel:#04140a;--line:#14532d;--txt:#c9f7d4;--mut:#7fb98d}
+body.amber{--phos:#ffb000;--phos-dim:#b57e00;--bg:#070502;--panel:#171004;--line:#5c4300;--txt:#ffe9bd;--mut:#c9a45c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.65}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.l-en{display:none}body.en .l-en{display:inline}body.en .l-pt{display:none}
+a{color:var(--phos)}a:hover{text-shadow:0 0 8px var(--phos)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{max-width:1060px;margin:auto;display:flex;gap:1.1rem;align-items:center;padding:.7rem 1.2rem;flex-wrap:wrap}
+.nav .brand{font-weight:700;letter-spacing:.18em;color:var(--phos);text-decoration:none;text-shadow:0 0 10px var(--phos-dim)}
+.nav a{color:var(--txt);text-decoration:none;font-size:.85rem}.nav a:hover{color:var(--phos)}
+.nav .sp{flex:1}.tog{background:none;border:1px solid var(--line);color:var(--phos);font:inherit;font-size:.75rem;padding:.25rem .6rem;cursor:pointer}
+main{max-width:1060px;margin:auto;padding:0 1.2rem 4rem}
+.hero{text-align:center;padding:4.5rem 0 3rem}
+.hero .kicker{letter-spacing:.35em;font-size:.75rem;color:var(--mut)}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);margin:.4rem 0;letter-spacing:.14em;color:var(--phos);text-shadow:0 0 22px var(--phos-dim),0 0 60px var(--phos-dim)}
+.hero .tag{font-size:clamp(1rem,2.6vw,1.35rem);max-width:760px;margin:1rem auto}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--phos);vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scan{height:2px;background:linear-gradient(90deg,transparent,var(--phos),transparent);box-shadow:0 0 14px var(--phos);margin:2.2rem auto;max-width:720px}
+section{padding:2.2rem 0;border-top:1px solid var(--line)}
+h2{color:var(--phos);letter-spacing:.08em;font-size:1.5rem;text-shadow:0 0 12px var(--phos-dim)}
+h3{color:var(--phos);font-size:1.05rem;margin-top:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{border:1px solid var(--line);background:var(--panel);padding:1.2rem}
+.card h3{margin-top:0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;counter-reset:step}
+.step{border:1px solid var(--line);padding:1rem;background:var(--panel)}
+.step::before{counter-increment:step;content:"0" counter(step);display:block;color:var(--phos);font-size:1.4rem;text-shadow:0 0 10px var(--phos-dim)}
+code{background:var(--panel);border:1px solid var(--line);padding:.05rem .35rem;color:var(--phos)}
+pre{background:var(--panel);border:1px solid var(--line);padding:1rem;overflow-x:auto;font-size:.85rem}
+pre code{border:0;background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}th{color:var(--phos)}
+details{border:1px solid var(--line);padding:.9rem 1.1rem;margin:.6rem 0;background:var(--panel)}
+summary{cursor:pointer;color:var(--phos)}
+.cta{display:inline-block;border:1px solid var(--phos);color:var(--phos);padding:.8rem 1.6rem;text-decoration:none;letter-spacing:.1em;margin:.4rem}
+.cta:hover{background:var(--phos);color:#000;text-shadow:none}
+.honest{border-left:3px solid var(--phos);padding:.6rem 1rem;color:var(--mut);background:var(--panel)}
+.docnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.docnav a{display:block;border:1px solid var(--line);background:var(--panel);padding:1.1rem;text-decoration:none;color:var(--txt)}
+.docnav a b{color:var(--phos);display:block;margin-bottom:.3rem}
+footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--mut);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<a class="brand" href="index.html">CONSENSUS</a>
+<a href="index.html#definicao"><span class="l-pt">Definição</span><span class="l-en">Definition</span></a>
+<a href="index.html#casos"><span class="l-pt">Casos</span><span class="l-en">Cases</span></a>
+<a href="index.html#como"><span class="l-pt">Como funciona</span><span class="l-en">How it works</span></a>
+<a href="docs/index.html"><span class="l-pt">Documentação</span><span class="l-en">Documentation</span></a>
+<a href="https://www.criptografia.app/">CRIPTOGRAFIA</a>
+<span class="sp"></span>
+<button class="tog" id="btn-amber">ÂMBAR</button>
+<button class="tog" id="btn-lang">EN/PT</button>
+</nav></header>
+<main>
+
+<div class="hero">
+<div class="kicker">CRIPTOGRAFIA · AI FIRST</div>
+<h1>CONSENSUS</h1>
+<p class="tag"><span class="l-pt">Humanos decidem. Gates de IA julgam o contexto.</span><span class="l-en">Humans decide. AI gates judge the context.</span> <span class="cursor"></span></p>
+<p><span class="l-pt">A ferramenta para humanos chegarem a um consenso — com gates de IA no meio, julgando toda a informação e comparando o contexto completo antes de qualquer decisão.</span><span class="l-en">The tool for humans to reach consensus — with AI gates in the middle, judging all the information and comparing the full context before any decision.</span></p>
+<div class="scan"></div>
+<a class="cta" href="mailto:marco@criptografia.app?subject=Piloto%20Consensus"><span class="l-pt">PILOTO SOB CONVERSA</span><span class="l-en">PILOT BY CONVERSATION</span></a>
+<a class="cta" href="docs/index.html"><span class="l-pt">DOCUMENTAÇÃO</span><span class="l-en">DOCUMENTATION</span></a>
+</div>
+
+<section id="definicao">
+<h2><span class="l-pt">O que é o Consensus</span><span class="l-en">What Consensus is</span></h2>
+<p><span class="l-pt">Consensus não é uma IA decidindo por você. É o contrário: é a infraestrutura para um grupo de humanos decidir junto, com cada item julgado antes por gates de IA que leem tudo, comparam contexto, impacto e dependências — e recomendam. A decisão, o voto e a assinatura continuam humanos.</span><span class="l-en">Consensus is not an AI deciding for you. It is the opposite: infrastructure for a group of humans to decide together, with every item judged beforehand by AI gates that read everything, compare context, impact and dependencies — and recommend. The decision, the vote and the signature stay human.</span></p>
+<p><span class="l-pt">A CRIPTOGRAFIA é uma empresa AI First. Sem IA, a gente não faz nada — e é exatamente por isso que construímos gates: IA em todo o caminho, humano no comando no final.</span><span class="l-en">CRIPTOGRAFIA is an AI First company. Without AI, we do nothing — and that is exactly why we build gates: AI all the way through, humans in command at the end.</span></p>
+<div class="grid">
+<div class="card"><h3><span class="l-pt">Gates de IA</span><span class="l-en">AI gates</span></h3><p><span class="l-pt">Agentes especializados leem cada item pela sua lente — jurídico, financeiro, técnico, compliance, orçamento — e emitem parecer assinado: aprovou, aprovou com ressalva ou vetou.</span><span class="l-en">Specialized agents read each item through their own lens — legal, finance, technical, compliance, budget — and issue a signed opinion: approved, approved with reservations, or vetoed.</span></p></div>
+<div class="card"><h3><span class="l-pt">Quórum</span><span class="l-en">Quorum</span></h3><p><span class="l-pt">Regras claras de liberação: quantos pareceres favoráveis, nenhum veto crítico, maioria qualificada quando o item exige. Sem quórum, nada avança — fail-closed.</span><span class="l-en">Clear release rules: how many favorable opinions, no critical veto, qualified majority when the item requires it. Without quorum, nothing moves — fail-closed.</span></p></div>
+<div class="card"><h3><span class="l-pt">Humano assina</span><span class="l-en">A human signs</span></h3><p><span class="l-pt">A IA recomenda, o humano decide e assina. Assinatura com validade é da pessoa ou da empresa — o Consensus entrega a decisão pronta e fundamentada para ela.</span><span class="l-en">AI recommends, a human decides and signs. A legally valid signature belongs to the person or the company — Consensus delivers the decision ready and grounded for them.</span></p></div>
+<div class="card"><h3><span class="l-pt">Trilha auditável</span><span class="l-en">Audit trail</span></h3><p><span class="l-pt">Quem leu, o que apontou, qual versão, quando, com hash e timestamp. Ata, voto e resultado que ninguém contesta depois.</span><span class="l-en">Who read it, what they flagged, which version, when, with hash and timestamp. Minutes, votes and results nobody can dispute later.</span></p></div>
+</div>
+</section>
+
+<section id="casos">
+<h2><span class="l-pt">Três casos, um motor</span><span class="l-en">Three cases, one engine</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="l-pt">Assembleia de condomínio</span><span class="l-en">Condominium assembly</span></h3>
+<p><span class="l-pt">Dezesseis itens para votar e um caixa limitado. Os gates analisam a pauta contra o dinheiro disponível, urgência e dependências entre obras, e recomendam a ordem e o melhor uso do caixa. Os moradores votam com cartão Genesis customizado do condomínio, retirado na portaria com a chave pública cadastrada na hora.</span><span class="l-en">Sixteen items to vote on and limited cash. The gates analyze the agenda against available money, urgency and dependencies between works, and recommend the order and best use of cash. Residents vote with a custom Genesis Card for the condominium, picked up at the front desk with their public key registered on the spot.</span></p>
+<p><a href="docs/fluxo-condominio.html"><span class="l-pt">Fluxo completo →</span><span class="l-en">Full flow →</span></a></p></div>
+<div class="card"><h3><span class="l-pt">Reunião de empresa</span><span class="l-en">Company meeting</span></h3>
+<p><span class="l-pt">Um agente acompanha a reunião, ouve e lê tudo, e organiza a ata. Para cada item da pauta, o agente de cada participante vota com sugestões prontas — contexto, impacto, recomendação. Os humanos veem o consensus dos agentes e decidem se seguem nessa linha.</span><span class="l-en">An agent follows the meeting, listens and reads everything, and organizes the minutes. For each agenda item, every participant’s agent votes with ready suggestions — context, impact, recommendation. Humans see the agents’ consensus and decide whether to follow.</span></p>
+<p><a href="docs/fluxo-empresa.html"><span class="l-pt">Fluxo completo →</span><span class="l-en">Full flow →</span></a></p></div>
+<div class="card"><h3><span class="l-pt">Contratos via MCP</span><span class="l-en">Contracts via MCP</span></h3>
+<p><span class="l-pt">As IAs da empresa — jurídico, financeiro, técnico, compliance — conectadas via MCP, leem o contrato cada uma pela sua lente e assinam um parecer criptográfico. Quórum sem veto de compliance libera a assinatura humana.</span><span class="l-en">The company’s AIs — legal, finance, technical, compliance — connected via MCP, each read the contract through their own lens and sign a cryptographic opinion. Quorum with no compliance veto releases the human signature.</span></p>
+<p><a href="docs/fluxo-contrato.html"><span class="l-pt">Fluxo completo →</span><span class="l-en">Full flow →</span></a></p></div>
+</div>
+</section>
+
+<section id="como">
+<h2><span class="l-pt">Como funciona</span><span class="l-en">How it works</span></h2>
+<div class="flow">
+<div class="step"><h3><span class="l-pt">Item entra</span><span class="l-en">Item arrives</span></h3><p><span class="l-pt">Pauta, contrato, proposta ou ata — com documentos e contexto.</span><span class="l-en">Agenda, contract, proposal or minutes — with documents and context.</span></p></div>
+<div class="step"><h3><span class="l-pt">Gates julgam</span><span class="l-en">Gates judge</span></h3><p><span class="l-pt">Cada agente lê pela sua lente e assina parecer com hash e timestamp.</span><span class="l-en">Each agent reads through its lens and signs an opinion with hash and timestamp.</span></p></div>
+<div class="step"><h3><span class="l-pt">Quórum avalia</span><span class="l-en">Quorum evaluates</span></h3><p><span class="l-pt">Regras de liberação e veto aplicadas. Sem quórum, bloqueia.</span><span class="l-en">Release and veto rules applied. Without quorum, it blocks.</span></p></div>
+<div class="step"><h3><span class="l-pt">Humano decide</span><span class="l-en">Humans decide</span></h3><p><span class="l-pt">Votação ou assinatura humana, com recomendação fundamentada na tela.</span><span class="l-en">Human vote or signature, with a grounded recommendation on screen.</span></p></div>
+<div class="step"><h3><span class="l-pt">Trilha fecha</span><span class="l-en">Trail closes</span></h3><p><span class="l-pt">Ata, votos, pareceres e resultado selados em trilha auditável.</span><span class="l-en">Minutes, votes, opinions and result sealed in an audit trail.</span></p></div>
+</div>
+</section>
+
+<section id="arquitetura">
+<h2><span class="l-pt">Arquitetura</span><span class="l-en">Architecture</span></h2>
+<p><span class="l-pt">Consensus conecta os agentes que a sua organização já tem — ou agentes que a gente configura para o piloto — através de MCP (Model Context Protocol). Cada gate é um agente com lente, ferramentas e limites próprios. O motor de consensus não gera opinião: ele coleta pareceres assinados, aplica quórum e veto, e só libera a decisão humana quando as regras fecham.</span><span class="l-en">Consensus connects the agents your organization already has — or agents we configure for the pilot — through MCP (Model Context Protocol). Each gate is an agent with its own lens, tools and limits. The consensus engine generates no opinion: it collects signed opinions, applies quorum and veto, and only releases the human decision when the rules close.</span></p>
+<ul><li><span class="l-pt"><b>MCP primeiro:</b> gates como servidores MCP, integráveis às IAs e sistemas do cliente.</span><span class="l-en"><b>MCP first:</b> gates as MCP servers, integrable with the client’s AIs and systems.</span></li><li><span class="l-pt"><b>Parecer assinado:</b> hash do documento + versão + timestamp + identidade do agente em cada parecer.</span><span class="l-en"><b>Signed opinion:</b> document hash + version + timestamp + agent identity on every opinion.</span></li><li><span class="l-pt"><b>Fail-closed:</b> veto crítico ou quórum incompleto bloqueia a liberação. Nunca libera por omissão.</span><span class="l-en"><b>Fail-closed:</b> a critical veto or incomplete quorum blocks release. It never releases by omission.</span></li><li><span class="l-pt"><b>Credencial física opcional:</b> série customizada do Genesis Card como credencial de voto vinculada à unidade ou ao participante.</span><span class="l-en"><b>Optional physical credential:</b> a custom Genesis Card series as a voting credential bound to the unit or participant.</span></li><li><span class="l-pt"><b>Stack CRIPTOGRAFIA:</b> Go e Rust no núcleo, agentes com guardrails próprios, julgamento tipado onde decisão precisa ser estruturada.</span><span class="l-en"><b>CRIPTOGRAFIA stack:</b> Go and Rust at the core, agents with our own guardrails, typed judgment where decisions must be structured.</span></li></ul>
+<p><a href="docs/api-mcp.html"><span class="l-pt">Esboço de API/MCP →</span><span class="l-en">API/MCP sketch →</span></a></p>
+</section>
+
+<section id="seguranca">
+<h2><span class="l-pt">Segurança e limites honestos</span><span class="l-en">Security and honest limits</span></h2>
+<ul><li><span class="l-pt">IA nenhuma assina contrato “em nome” de alguém aqui. Parecer de agente é recomendação fundamentada; assinatura válida é humana.</span><span class="l-en">No AI signs a contract “on behalf” of anyone here. An agent opinion is a grounded recommendation; a valid signature is human.</span></li><li><span class="l-pt">Veto de compliance bloqueia mesmo com maioria favorável.</span><span class="l-en">A compliance veto blocks even with a favorable majority.</span></li><li><span class="l-pt">Documentos do cliente ficam sob as regras do cliente: acesso mínimo, registro de leitura, retenção combinada em contrato de piloto.</span><span class="l-en">Client documents stay under client rules: least access, read logging, retention agreed in the pilot contract.</span></li><li><span class="l-pt">LGPD: dados pessoais só os necessários para identificar votante/participante, com finalidade declarada e consentimento no cadastro da credencial.</span><span class="l-en">LGPD (Brazilian data protection): only the personal data needed to identify voters/participants, with declared purpose and consent at credential registration.</span></li></ul>
+<p class="honest"><span class="l-pt">Estado honesto: protótipo em desenvolvimento, empresa pré-receita, nenhum cliente pagante ainda. Pilotos são conversas de co-construção com escopo pequeno e critério de sucesso combinado antes.</span><span class="l-en">Honest status: prototype in development, pre-revenue company, no paying clients yet. Pilots are co-building conversations with small scope and success criteria agreed upfront.</span></p>
+<p><a href="docs/seguranca-lgpd.html"><span class="l-pt">Segurança e LGPD em detalhe →</span><span class="l-en">Security and LGPD in detail →</span></a></p>
+</section>
+
+<section id="faq">
+<h2><span class="l-pt">Perguntas frequentes</span><span class="l-en">FAQ</span></h2>
+<details><summary><span class="l-pt">A IA decide no lugar das pessoas?</span><span class="l-en">Does the AI decide instead of people?</span></summary>
+<p><span class="l-pt">Não. Gates julgam contexto e recomendam; quem vota, aprova e assina são humanos. Se o quórum não fecha ou há veto crítico, o item não avança.</span><span class="l-en">No. Gates judge context and recommend; humans vote, approve and sign. If quorum does not close or there is a critical veto, the item does not move.</span></p></details>
+<details><summary><span class="l-pt">Preciso trocar as IAs que já uso?</span><span class="l-en">Do I need to replace the AIs I already use?</span></summary>
+<p><span class="l-pt">Não. O Consensus conecta agentes via MCP. Se você já tem agentes internos, eles viram gates. Se não tem, configuramos os gates do piloto com você.</span><span class="l-en">No. Consensus connects agents via MCP. If you already have internal agents, they become gates. If not, we configure the pilot gates with you.</span></p></details>
+<details><summary><span class="l-pt">Serve para condomínio pequeno?</span><span class="l-en">Does it work for a small condominium?</span></summary>
+<p><span class="l-pt">Serve, e é um dos pilotos ideais: pauta conhecida, caixa conhecido, votação com cartão físico na portaria e ata auditável no final.</span><span class="l-en">Yes, and it is one of the ideal pilots: known agenda, known cash, voting with a physical card at the front desk and auditable minutes at the end.</span></p></details>
+<details><summary><span class="l-pt">O cartão Genesis é obrigatório?</span><span class="l-en">Is the Genesis Card mandatory?</span></summary>
+<p><span class="l-pt">Não. É a credencial física opcional para votação presencial. Empresa e contrato funcionam só com agentes e assinatura humana digital.</span><span class="l-en">No. It is the optional physical credential for in-person voting. Company and contract flows work with agents and digital human signature alone.</span></p></details>
+<details><summary><span class="l-pt">Quanto custa um piloto?</span><span class="l-en">What does a pilot cost?</span></summary>
+<p><span class="l-pt">Piloto é escopo fechado combinado em conversa: um caso, um grupo, um critério de sucesso. Sem tabela pública enquanto o produto é protótipo — fale com a gente.</span><span class="l-en">A pilot is a closed scope agreed in conversation: one case, one group, one success criterion. No public price table while the product is a prototype — talk to us.</span></p></details>
+</section>
+
+<section id="cta">
+<h2><span class="l-pt">Vamos rodar um piloto?</span><span class="l-en">Shall we run a pilot?</span></h2>
+<p><span class="l-pt">Uma assembleia, uma reunião recorrente ou um fluxo de contratos. Escopo pequeno, critério claro, trilha completa.</span><span class="l-en">One assembly, one recurring meeting or one contract flow. Small scope, clear criteria, full trail.</span></p>
+<a class="cta" href="mailto:marco@criptografia.app?subject=Piloto%20Consensus">marco@criptografia.app</a>
+<a class="cta" href="docs/index.html"><span class="l-pt">LER A DOCUMENTAÇÃO</span><span class="l-en">READ THE DOCS</span></a>
+</section>
+
+</main>
+<footer>
+<p>CRIPTOGRAFIA — AI First. <span class="l-pt">Sem IA, a gente não faz nada. Com IA, humanos decidem melhor.</span><span class="l-en">Without AI, we do nothing. With AI, humans decide better.</span></p>
+<p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
+</footer>
+
+<script>
+const b=document.body;
+try{if(localStorage.getItem('cons-lang')==='en')b.classList.add('en');
+if(localStorage.getItem('cons-amber')==='1')b.classList.add('amber');}catch(e){}
+document.getElementById('btn-lang').onclick=()=>{b.classList.toggle('en');
+try{localStorage.setItem('cons-lang',b.classList.contains('en')?'en':'pt')}catch(e){}};
+document.getElementById('btn-amber').onclick=()=>{b.classList.toggle('amber');
+try{localStorage.setItem('cons-amber',b.classList.contains('amber')?'1':'0')}catch(e){}};
+</script>
+
+</body>
+</html>

@@ -199,7 +199,7 @@ const PRODUCTS = [
         en:["Sec/AI suite: agent guardrails, prompt-injection suite, MCP server audit and agent pentesting. The agent proposes, policy disposes, the human approves the irreversible.",
             "Born from practice: we build agents in production and know where they break."]},
   honest:{pt:"Ferramentas em evolução aberta; diagnóstico pago disponível.",en:"Tools evolving in the open; paid diagnosis available."}},
- {id:"consensus", angle:90, label:{pt:"CONSENSUS",en:"CONSENSUS"},
+ {id:"consensus", angle:90, link:"/consensus/", linkLabel:{pt:"Site e documentação do Consensus →",en:"Consensus site and documentation →"}, label:{pt:"CONSENSUS",en:"CONSENSUS"},
   say:{pt:"Consensus: as IAs da sua empresa leem o contrato, cada uma assina seu parecer. Quórum libera, humano assina.",
        en:"Consensus: your company's AIs read the contract, each signs its opinion. Quorum releases, a human signs."},
   syn:{pt:"Humanos decidem, gates de IA julgam o contexto: contratos, assembleias, reuniões, voto com cartão Genesis.",en:"Humans decide, AI gates judge the context: contracts, assemblies, meetings, Genesis Card voting."},
@@ -427,6 +427,7 @@ function openPanel(p){
   $("panel-title").textContent = p.label[lang];
   $("panel-body").innerHTML =
     p.body[lang].map(t => "<p>" + t + "</p>").join("") +
+    (p.link ? '<p><a href="' + p.link + '">' + p.linkLabel[lang] + "</a></p>" : "") +
     '<p class="honest">' + p.honest[lang] + "</p>";
   $("panel-cta").textContent = UI[lang].cta;
   $("panel-close").textContent = UI[lang].close;
