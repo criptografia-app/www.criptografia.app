@@ -51,6 +51,21 @@ summary{cursor:pointer;color:var(--phos)}
 .docnav a b{color:var(--phos);display:block;margin-bottom:.3rem}
 footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--mut);font-size:.85rem}
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+
+
+.flowchart{margin:1.4rem 0;border:1px solid var(--line);background:var(--panel);padding:1rem}
+.flowchart svg{width:100%;height:auto;display:block}
+.flowchart .node{fill:var(--panel);stroke:var(--phos);stroke-width:1.5}
+.flowchart .node-human{fill:var(--phos)}
+.flowchart text{fill:var(--txt);font-family:ui-monospace,Menlo,monospace;font-size:15px;text-anchor:middle}
+.flowchart .sub{fill:var(--mut);font-size:11.5px}
+.flowchart .human-txt{fill:#000;font-weight:700}
+.flowchart .edge{stroke:var(--phos);stroke-width:2;fill:none;stroke-dasharray:7 6;animation:dashflow 1.2s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-13}}
+.flowchart figcaption{color:var(--mut);font-size:.85rem;text-align:center;margin-top:.6rem}
+#agent-net{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.flowchart .edge{animation:none}}
+
 </style>
 </head>
 <body>
@@ -89,6 +104,96 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 </div>
 </section>
 
+
+<section id="rede">
+<h2><span class="l-pt">Agentes conectando e votando</span><span class="l-en">Agents connecting and voting</span></h2>
+<p><span class="l-pt">Exemplo jurídico: um contrato julgado por agentes de áreas diferentes do Direito. Cada um conecta, lê pela sua lente e vota. O quórum enche, nenhum veto crítico — e o humano assina.</span><span class="l-en">Legal example: a contract judged by agents from different areas of law. Each connects, reads through its lens and votes. Quorum fills, no critical veto — and the human signs.</span></p>
+<canvas id="agent-net" width="1000" height="560" aria-label="Animação: agentes jurídicos votando em um contrato"></canvas>
+<p style="color:var(--mut);font-size:.85rem"><span class="l-pt">Verde = aprovou · Âmbar = aprovou com ressalva · Vermelho = vetou (bloqueia)</span><span class="l-en">Green = approved · Amber = approved with reservations · Red = vetoed (blocks)</span></p>
+</section>
+<script>
+(function(){
+const cv=document.getElementById('agent-net');if(!cv)return;
+const ctx=cv.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const agents=[
+ {name:'Civil',vote:'APROVOU',color:'#3dff73',angle:-90},
+ {name:'Trabalhista',vote:'RESSALVA',color:'#ffb000',angle:-18},
+ {name:'Tributário',vote:'APROVOU',color:'#3dff73',angle:54},
+ {name:'Compliance',vote:'APROVOU',color:'#3dff73',angle:126},
+ {name:'Contratos',vote:'APROVOU',color:'#3dff73',angle:198},
+];
+const W=1000,H=560,CX=500,CY=255,R=185;
+function phos(){return document.body.classList.contains('amber')?'#ffb000':'#3dff73'}
+function draw(t){
+ const amber=document.body.classList.contains('amber');
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle=amber?'#171004':'#04140a';ctx.fillRect(0,0,W,H);
+ // scanlines
+ ctx.fillStyle='rgba(0,0,0,.18)';
+ for(let y=0;y<H;y+=4)ctx.fillRect(0,y,W,1);
+ const cycle=reduced?1:((t/9000)%1); // 9s loop
+ const P=phos();
+ // connections + pulses
+ agents.forEach((a,i)=>{
+   const rad=a.angle*Math.PI/180;
+   const x=CX+R*Math.cos(rad)*1.55, y=CY+R*Math.sin(rad)*0.92;
+   a.x=x;a.y=y;
+   const connectAt=i*0.11, voteAt=connectAt+0.16;
+   a.connected=cycle>=connectAt||reduced;
+   a.voted=cycle>=voteAt||reduced;
+   if(a.connected){
+     ctx.strokeStyle=a.voted?a.color:P;ctx.globalAlpha=.75;ctx.lineWidth=2;
+     ctx.setLineDash([7,6]);ctx.lineDashOffset=reduced?0:-t/28;
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(CX,CY);ctx.stroke();
+     ctx.setLineDash([]);ctx.globalAlpha=1;
+     if(!reduced&&!a.voted){ // pulse travelling to center
+       const p=((t/700)+i*.37)%1;
+       ctx.fillStyle=P;ctx.shadowColor=P;ctx.shadowBlur=12;
+       ctx.beginPath();ctx.arc(x+(CX-x)*p,y+(CY-y)*p,4.5,0,7);ctx.fill();ctx.shadowBlur=0;
+     }
+   }
+ });
+ // center document
+ ctx.strokeStyle=P;ctx.lineWidth=2;ctx.shadowColor=P;ctx.shadowBlur=16;
+ ctx.strokeRect(CX-62,CY-78,124,156);ctx.shadowBlur=0;
+ ctx.fillStyle=P;ctx.font='700 17px ui-monospace,monospace';ctx.textAlign='center';
+ ctx.fillText('CONTRATO',CX,CY-38);
+ ctx.font='12px ui-monospace,monospace';ctx.globalAlpha=.8;
+ for(let i=0;i<5;i++)ctx.fillRect(CX-42,CY-16+i*20,84-(i%2)*22,3);
+ ctx.globalAlpha=1;
+ ctx.fillText('hash ✓',CX,CY+62);
+ // agent nodes
+ agents.forEach(a=>{
+   ctx.beginPath();ctx.arc(a.x,a.y,44,0,7);
+   ctx.fillStyle=amber?'#070502':'#020604';ctx.fill();
+   ctx.strokeStyle=a.voted?a.color:(a.connected?P:'#33523d');ctx.lineWidth=2.5;
+   if(a.voted){ctx.shadowColor=a.color;ctx.shadowBlur=16}
+   ctx.stroke();ctx.shadowBlur=0;
+   ctx.fillStyle='#eaffef';ctx.font='700 14.5px ui-monospace,monospace';
+   ctx.fillText(a.name,a.x,a.y-2);
+   ctx.font='11px ui-monospace,monospace';
+   if(a.voted){ctx.fillStyle=a.color;ctx.fillText(a.vote,a.x,a.y+18)}
+   else if(a.connected){ctx.fillStyle=P;ctx.fillText('lendo…',a.x,a.y+18)}
+   else{ctx.fillStyle='#5b7a64';ctx.fillText('conectando',a.x,a.y+18)}
+ });
+ // quorum meter
+ const voted=agents.filter(a=>a.voted).length;
+ const qx=250,qy=492,qw=500;
+ ctx.fillStyle='#eaffef';ctx.font='700 14px ui-monospace,monospace';
+ ctx.fillText('QUÓRUM  '+voted+'/5',CX,qy-12);
+ ctx.strokeStyle=P;ctx.lineWidth=1.5;ctx.strokeRect(qx,qy,qw,18);
+ ctx.fillStyle=P;ctx.shadowColor=P;ctx.shadowBlur=10;
+ ctx.fillRect(qx+2,qy+2,(qw-4)*(voted/5),14);ctx.shadowBlur=0;
+ if(voted===5||reduced){
+   ctx.fillStyle=P;ctx.font='700 19px ui-monospace,monospace';
+   ctx.fillText('✓ QUÓRUM FECHADO — HUMANO ASSINA',CX,qy+48);
+ }
+ if(!reduced)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+})();
+</script>
 <section id="casos">
 <h2><span class="l-pt">Três casos, um motor</span><span class="l-en">Three cases, one engine</span></h2>
 <div class="grid">
@@ -104,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 </div>
 </section>
 
-<section id="como">
+<section id="fluxos"><h2><span class="l-pt">Os fluxos, desenhados</span><span class="l-en">The flows, drawn</span></h2><figure class="flowchart"><svg viewBox="0 0 760 664" role="img" aria-label="Condomínio: da portaria à ata auditável."><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--phos)"/></marker></defs><rect class="node" x="120" y="10" width="520" height="64" rx="8"/><text class="" x="380" y="37">📦 Caixa de cartões Genesis</text><text class="sub " x="380" y="58">série customizada do condomínio</text><line class="edge" x1="380" y1="74" x2="380" y2="102" marker-end="url(#arr)"/><rect class="node" x="120" y="102" width="520" height="64" rx="8"/><text class="" x="380" y="129">🚪 Portaria</text><text class="sub " x="380" y="150">“seu cartão de votação é esse”</text><line class="edge" x1="380" y1="166" x2="380" y2="194" marker-end="url(#arr)"/><rect class="node" x="120" y="194" width="520" height="64" rx="8"/><text class="" x="380" y="221">🔑 Cadastro da chave pública</text><text class="sub " x="380" y="242">vinculada à unidade, na hora</text><line class="edge" x1="380" y1="258" x2="380" y2="286" marker-end="url(#arr)"/><rect class="node" x="120" y="286" width="520" height="64" rx="8"/><text class="" x="380" y="313">🤖 Gates de IA julgam a pauta</text><text class="sub " x="380" y="334">16 itens × caixa disponível</text><line class="edge" x1="380" y1="350" x2="380" y2="378" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="378" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="405">🗳️ Moradores votam</text><text class="sub human-txt" x="380" y="426">cartão = credencial do voto</text><line class="edge" x1="380" y1="442" x2="380" y2="470" marker-end="url(#arr)"/><rect class="node" x="120" y="470" width="520" height="64" rx="8"/><text class="" x="380" y="497">⚖️ Quórum aplicado</text><text class="sub " x="380" y="518">regra da convenção, fail-closed</text><line class="edge" x1="380" y1="534" x2="380" y2="562" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="562" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="589">📜 Ata auditável</text><text class="sub human-txt" x="380" y="610">trilha selada com hash</text></svg><figcaption><span class="l-pt">Condomínio: da portaria à ata auditável.</span><span class="l-en">Condominium: from front desk to auditable minutes.</span></figcaption></figure><figure class="flowchart"><svg viewBox="0 0 760 572" role="img" aria-label="Empresa: reunião vira ata aprovada."><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--phos)"/></marker></defs><rect class="node" x="120" y="10" width="520" height="64" rx="8"/><text class="" x="380" y="37">🎙️ Reunião acontece</text><text class="sub " x="380" y="58">agente ouve e lê o autorizado</text><line class="edge" x1="380" y1="74" x2="380" y2="102" marker-end="url(#arr)"/><rect class="node" x="120" y="102" width="520" height="64" rx="8"/><text class="" x="380" y="129">📝 Ata em tempo real</text><text class="sub " x="380" y="150">itens, responsáveis, prazos</text><line class="edge" x1="380" y1="166" x2="380" y2="194" marker-end="url(#arr)"/><rect class="node" x="120" y="194" width="520" height="64" rx="8"/><text class="" x="380" y="221">🤖 Agente de cada participante vota</text><text class="sub " x="380" y="242">sugestão pronta por item</text><line class="edge" x1="380" y1="258" x2="380" y2="286" marker-end="url(#arr)"/><rect class="node" x="120" y="286" width="520" height="64" rx="8"/><text class="" x="380" y="313">🧭 Consensus dos agentes</text><text class="sub " x="380" y="334">convergências e divergências</text><line class="edge" x1="380" y1="350" x2="380" y2="378" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="378" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="405">👥 Humanos decidem</text><text class="sub human-txt" x="380" y="426">seguem, ajustam ou rejeitam</text><line class="edge" x1="380" y1="442" x2="380" y2="470" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="470" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="497">✅ Ata + tarefas</text><text class="sub human-txt" x="380" y="518">trilha completa publicada</text></svg><figcaption><span class="l-pt">Empresa: reunião vira ata aprovada.</span><span class="l-en">Company: meeting becomes approved minutes.</span></figcaption></figure><figure class="flowchart"><svg viewBox="0 0 760 572" role="img" aria-label="Contrato: pareceres antes da assinatura humana."><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--phos)"/></marker></defs><rect class="node" x="120" y="10" width="520" height="64" rx="8"/><text class="" x="380" y="37">📄 Contrato entra</text><text class="sub " x="380" y="58">versão + hash registrados</text><line class="edge" x1="380" y1="74" x2="380" y2="102" marker-end="url(#arr)"/><rect class="node" x="120" y="102" width="520" height="64" rx="8"/><text class="" x="380" y="129">🔌 Gates via MCP leem</text><text class="sub " x="380" y="150">jurídico · financeiro · técnico · compliance</text><line class="edge" x1="380" y1="166" x2="380" y2="194" marker-end="url(#arr)"/><rect class="node" x="120" y="194" width="520" height="64" rx="8"/><text class="" x="380" y="221">✍️ Pareceres assinados</text><text class="sub " x="380" y="242">aprovou / ressalva / vetou</text><line class="edge" x1="380" y1="258" x2="380" y2="286" marker-end="url(#arr)"/><rect class="node" x="120" y="286" width="520" height="64" rx="8"/><text class="" x="380" y="313">⚖️ Quórum sem veto crítico</text><text class="sub " x="380" y="334">fail-closed: veto bloqueia</text><line class="edge" x1="380" y1="350" x2="380" y2="378" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="378" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="405">👤 Humano assina</text><text class="sub human-txt" x="380" y="426">assinatura válida é humana</text><line class="edge" x1="380" y1="442" x2="380" y2="470" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="470" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="497">📜 Trilha completa</text><text class="sub human-txt" x="380" y="518">quem leu o quê, qual versão</text></svg><figcaption><span class="l-pt">Contrato: pareceres antes da assinatura humana.</span><span class="l-en">Contract: opinions before the human signature.</span></figcaption></figure></section><section id="como">
 <h2><span class="l-pt">Como funciona</span><span class="l-en">How it works</span></h2>
 <div class="flow">
 <div class="step"><h3><span class="l-pt">Item entra</span><span class="l-en">Item arrives</span></h3><p><span class="l-pt">Pauta, contrato, proposta ou ata — com documentos e contexto.</span><span class="l-en">Agenda, contract, proposal or minutes — with documents and context.</span></p></div>

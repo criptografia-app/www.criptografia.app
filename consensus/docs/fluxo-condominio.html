@@ -77,12 +77,36 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 <ol><li><span class="l-pt">Cada item é apresentado com a recomendação dos gates na tela: custo, impacto no caixa, ordem sugerida.</span><span class="l-en">Each item is presented with the gates’ recommendation on screen: cost, cash impact, suggested order.</span></li><li><span class="l-pt">Moradores votam com o cartão-credencial. Quórum e maioria seguem a convenção do condomínio — o Consensus aplica a regra, não inventa regra.</span><span class="l-en">Residents vote with the card credential. Quorum and majority follow the condominium’s bylaws — Consensus applies the rule, it does not invent rules.</span></li><li><span class="l-pt">Resultado parcial ao vivo, sem expor voto individual além do que a convenção permite.</span><span class="l-en">Live partial results, without exposing individual votes beyond what the bylaws allow.</span></li></ol>
 <h2><span class="l-pt">Depois: ata auditável</span><span class="l-en">After: auditable minutes</span></h2>
 <p><span class="l-pt">A ata nasce da trilha: pauta, pareceres dos gates, votos, quórum aplicado e resultado por item, selados com hash. Quem faltou lê exatamente o que foi decidido e por quê. Quem discorda, discorda do mérito — não do registro.</span><span class="l-en">Minutes are born from the trail: agenda, gate opinions, votes, applied quorum and result per item, sealed with hashes. Absentees read exactly what was decided and why. Anyone who disagrees, disagrees on merit — not on the record.</span></p>
-<p><a href="fluxo-empresa.html"><span class="l-pt">Próximo: fluxo empresa →</span><span class="l-en">Next: company flow →</span></a></p>
+
+<style>
+.flowchart{margin:1.4rem 0;border:1px solid var(--line);background:var(--panel);padding:1rem}
+.flowchart svg{width:100%;height:auto;display:block}
+.flowchart .node{fill:var(--panel);stroke:var(--phos);stroke-width:1.5}
+.flowchart .node-human{fill:var(--phos)}
+.flowchart text{fill:var(--txt);font-family:ui-monospace,Menlo,monospace;font-size:15px;text-anchor:middle}
+.flowchart .sub{fill:var(--mut);font-size:11.5px}
+.flowchart .human-txt{fill:#000;font-weight:700}
+.flowchart .edge{stroke:var(--phos);stroke-width:2;fill:none;stroke-dasharray:7 6;animation:dashflow 1.2s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-13}}
+.flowchart figcaption{color:var(--mut);font-size:.85rem;text-align:center;margin-top:.6rem}
+#agent-net{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.flowchart .edge{animation:none}}
+</style>
+<figure class="flowchart"><svg viewBox="0 0 760 664" role="img" aria-label="Condomínio: da portaria à ata auditável."><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--phos)"/></marker></defs><rect class="node" x="120" y="10" width="520" height="64" rx="8"/><text class="" x="380" y="37">📦 Caixa de cartões Genesis</text><text class="sub " x="380" y="58">série customizada do condomínio</text><line class="edge" x1="380" y1="74" x2="380" y2="102" marker-end="url(#arr)"/><rect class="node" x="120" y="102" width="520" height="64" rx="8"/><text class="" x="380" y="129">🚪 Portaria</text><text class="sub " x="380" y="150">“seu cartão de votação é esse”</text><line class="edge" x1="380" y1="166" x2="380" y2="194" marker-end="url(#arr)"/><rect class="node" x="120" y="194" width="520" height="64" rx="8"/><text class="" x="380" y="221">🔑 Cadastro da chave pública</text><text class="sub " x="380" y="242">vinculada à unidade, na hora</text><line class="edge" x1="380" y1="258" x2="380" y2="286" marker-end="url(#arr)"/><rect class="node" x="120" y="286" width="520" height="64" rx="8"/><text class="" x="380" y="313">🤖 Gates de IA julgam a pauta</text><text class="sub " x="380" y="334">16 itens × caixa disponível</text><line class="edge" x1="380" y1="350" x2="380" y2="378" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="378" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="405">🗳️ Moradores votam</text><text class="sub human-txt" x="380" y="426">cartão = credencial do voto</text><line class="edge" x1="380" y1="442" x2="380" y2="470" marker-end="url(#arr)"/><rect class="node" x="120" y="470" width="520" height="64" rx="8"/><text class="" x="380" y="497">⚖️ Quórum aplicado</text><text class="sub " x="380" y="518">regra da convenção, fail-closed</text><line class="edge" x1="380" y1="534" x2="380" y2="562" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="562" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="589">📜 Ata auditável</text><text class="sub human-txt" x="380" y="610">trilha selada com hash</text></svg><figcaption><span class="l-pt">Condomínio: da portaria à ata auditável.</span><span class="l-en">Condominium: from front desk to auditable minutes.</span></figcaption></figure><p><a href="fluxo-empresa.html"><span class="l-pt">Próximo: fluxo empresa →</span><span class="l-en">Next: company flow →</span></a></p>
 
 </main>
 <footer>
 <p>CRIPTOGRAFIA — AI First. <span class="l-pt">Sem IA, a gente não faz nada. Com IA, humanos decidem melhor.</span><span class="l-en">Without AI, we do nothing. With AI, humans decide better.</span></p>
-<p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
+<details><summary><span class="l-pt">Diagrama Mermaid (fonte)</span><span class="l-en">Mermaid diagram (source)</span></summary><pre><code>```mermaid
+flowchart TD
+    A["📦 Caixa de cartões Genesis<br/>série customizada do condomínio"] --> B["🚪 Portaria<br/>'seu cartão de votação é esse'"]
+    B --> C["🔑 Cadastro da chave pública<br/>vinculada à unidade, na hora"]
+    C --> D["🤖 Gates de IA julgam a pauta<br/>16 itens × caixa disponível"]
+    D --> E["🗳️ Moradores votam<br/>cartão = credencial do voto"]
+    E --> F{"⚖️ Quórum da convenção<br/>fechou?"}
+    F -- "não" --> D
+    F -- "sim" --> G["📜 Ata auditável<br/>trilha selada com hash"]
+```</code></pre></details><p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
 </footer>
 
 <script>

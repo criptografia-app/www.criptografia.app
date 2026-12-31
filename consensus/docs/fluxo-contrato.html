@@ -75,12 +75,36 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 <p><span class="l-pt">Quórum completo e nenhum veto crítico: o contrato é liberado para assinatura humana, com o pacote completo de pareceres anexado. Veto de compliance bloqueia mesmo com todos os outros favoráveis. Ressalvas viram lista explícita para o assinante — nada escondido em thread de e-mail.</span><span class="l-en">Full quorum and no critical veto: the contract is released for human signature, with the complete opinion package attached. A compliance veto blocks even if everyone else is favorable. Reservations become an explicit list for the signer — nothing hidden in an email thread.</span></p>
 <h2><span class="l-pt">Assinatura</span><span class="l-en">Signature</span></h2>
 <p><span class="l-pt">Quem assina é a pessoa ou a empresa, com o certificado e o processo que já usa. O Consensus não assina “em nome” de ninguém: ele garante que, quando a assinatura acontece, todas as lentes já julgaram aquela versão exata — e prova isso depois.</span><span class="l-en">The signer is the person or the company, with the certificate and process they already use. Consensus does not sign “on behalf” of anyone: it guarantees that when signing happens, every lens has already judged that exact version — and proves it later.</span></p>
-<p><a href="api-mcp.html"><span class="l-pt">Próximo: API/MCP →</span><span class="l-en">Next: API/MCP →</span></a></p>
+
+<style>
+.flowchart{margin:1.4rem 0;border:1px solid var(--line);background:var(--panel);padding:1rem}
+.flowchart svg{width:100%;height:auto;display:block}
+.flowchart .node{fill:var(--panel);stroke:var(--phos);stroke-width:1.5}
+.flowchart .node-human{fill:var(--phos)}
+.flowchart text{fill:var(--txt);font-family:ui-monospace,Menlo,monospace;font-size:15px;text-anchor:middle}
+.flowchart .sub{fill:var(--mut);font-size:11.5px}
+.flowchart .human-txt{fill:#000;font-weight:700}
+.flowchart .edge{stroke:var(--phos);stroke-width:2;fill:none;stroke-dasharray:7 6;animation:dashflow 1.2s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-13}}
+.flowchart figcaption{color:var(--mut);font-size:.85rem;text-align:center;margin-top:.6rem}
+#agent-net{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.flowchart .edge{animation:none}}
+</style>
+<figure class="flowchart"><svg viewBox="0 0 760 572" role="img" aria-label="Contrato: pareceres antes da assinatura humana."><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--phos)"/></marker></defs><rect class="node" x="120" y="10" width="520" height="64" rx="8"/><text class="" x="380" y="37">📄 Contrato entra</text><text class="sub " x="380" y="58">versão + hash registrados</text><line class="edge" x1="380" y1="74" x2="380" y2="102" marker-end="url(#arr)"/><rect class="node" x="120" y="102" width="520" height="64" rx="8"/><text class="" x="380" y="129">🔌 Gates via MCP leem</text><text class="sub " x="380" y="150">jurídico · financeiro · técnico · compliance</text><line class="edge" x1="380" y1="166" x2="380" y2="194" marker-end="url(#arr)"/><rect class="node" x="120" y="194" width="520" height="64" rx="8"/><text class="" x="380" y="221">✍️ Pareceres assinados</text><text class="sub " x="380" y="242">aprovou / ressalva / vetou</text><line class="edge" x1="380" y1="258" x2="380" y2="286" marker-end="url(#arr)"/><rect class="node" x="120" y="286" width="520" height="64" rx="8"/><text class="" x="380" y="313">⚖️ Quórum sem veto crítico</text><text class="sub " x="380" y="334">fail-closed: veto bloqueia</text><line class="edge" x1="380" y1="350" x2="380" y2="378" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="378" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="405">👤 Humano assina</text><text class="sub human-txt" x="380" y="426">assinatura válida é humana</text><line class="edge" x1="380" y1="442" x2="380" y2="470" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="470" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="497">📜 Trilha completa</text><text class="sub human-txt" x="380" y="518">quem leu o quê, qual versão</text></svg><figcaption><span class="l-pt">Contrato: pareceres antes da assinatura humana.</span><span class="l-en">Contract: opinions before the human signature.</span></figcaption></figure><p><a href="api-mcp.html"><span class="l-pt">Próximo: API/MCP →</span><span class="l-en">Next: API/MCP →</span></a></p>
 
 </main>
 <footer>
 <p>CRIPTOGRAFIA — AI First. <span class="l-pt">Sem IA, a gente não faz nada. Com IA, humanos decidem melhor.</span><span class="l-en">Without AI, we do nothing. With AI, humans decide better.</span></p>
-<p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
+<details><summary><span class="l-pt">Diagrama Mermaid (fonte)</span><span class="l-en">Mermaid diagram (source)</span></summary><pre><code>```mermaid
+flowchart TD
+    A["📄 Contrato entra<br/>versão + hash registrados"] --> B["🔌 Gates via MCP leem<br/>civil · trabalhista · tributário<br/>compliance · contratos"]
+    B --> C["✍️ Pareceres assinados<br/>aprovou / ressalva / vetou"]
+    C --> D{"⚖️ Quórum sem<br/>veto crítico?"}
+    D -- "veto / incompleto" --> E["⛔ Bloqueado — fail-closed<br/>volta para ajuste com motivo"]
+    E --> A
+    D -- "sim" --> F["👤 Humano assina<br/>assinatura válida é humana"]
+    F --> G["📜 Trilha completa<br/>quem leu o quê, qual versão"]
+```</code></pre></details><p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
 </footer>
 
 <script>

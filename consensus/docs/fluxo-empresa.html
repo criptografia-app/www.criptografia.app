@@ -75,12 +75,35 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 <p><span class="l-pt">Os humanos veem o consensus dos agentes — onde convergem, onde divergem e por quê — e decidem se seguem nessa linha, ajustam ou rejeitam. A votação dos agentes prepara a decisão; nunca substitui.</span><span class="l-en">Humans see the agents’ consensus — where they converge, where they diverge and why — and decide whether to follow, adjust or reject. Agent voting prepares the decision; it never replaces it.</span></p>
 <h2><span class="l-pt">Depois da reunião</span><span class="l-en">After the meeting</span></h2>
 <ul><li><span class="l-pt">Ata publicada a partir da trilha, com pareceres e votos anexados.</span><span class="l-en">Minutes published from the trail, with opinions and votes attached.</span></li><li><span class="l-pt">Itens aprovados viram tarefas com responsável e prazo registrados.</span><span class="l-en">Approved items become tasks with recorded owner and deadline.</span></li><li><span class="l-pt">Itens vetados ou sem quórum voltam com motivo explícito para a próxima rodada.</span><span class="l-en">Vetoed or quorum-less items return with an explicit reason for the next round.</span></li></ul>
-<p><a href="fluxo-contrato.html"><span class="l-pt">Próximo: fluxo contrato →</span><span class="l-en">Next: contract flow →</span></a></p>
+
+<style>
+.flowchart{margin:1.4rem 0;border:1px solid var(--line);background:var(--panel);padding:1rem}
+.flowchart svg{width:100%;height:auto;display:block}
+.flowchart .node{fill:var(--panel);stroke:var(--phos);stroke-width:1.5}
+.flowchart .node-human{fill:var(--phos)}
+.flowchart text{fill:var(--txt);font-family:ui-monospace,Menlo,monospace;font-size:15px;text-anchor:middle}
+.flowchart .sub{fill:var(--mut);font-size:11.5px}
+.flowchart .human-txt{fill:#000;font-weight:700}
+.flowchart .edge{stroke:var(--phos);stroke-width:2;fill:none;stroke-dasharray:7 6;animation:dashflow 1.2s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-13}}
+.flowchart figcaption{color:var(--mut);font-size:.85rem;text-align:center;margin-top:.6rem}
+#agent-net{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.flowchart .edge{animation:none}}
+</style>
+<figure class="flowchart"><svg viewBox="0 0 760 572" role="img" aria-label="Empresa: reunião vira ata aprovada."><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--phos)"/></marker></defs><rect class="node" x="120" y="10" width="520" height="64" rx="8"/><text class="" x="380" y="37">🎙️ Reunião acontece</text><text class="sub " x="380" y="58">agente ouve e lê o autorizado</text><line class="edge" x1="380" y1="74" x2="380" y2="102" marker-end="url(#arr)"/><rect class="node" x="120" y="102" width="520" height="64" rx="8"/><text class="" x="380" y="129">📝 Ata em tempo real</text><text class="sub " x="380" y="150">itens, responsáveis, prazos</text><line class="edge" x1="380" y1="166" x2="380" y2="194" marker-end="url(#arr)"/><rect class="node" x="120" y="194" width="520" height="64" rx="8"/><text class="" x="380" y="221">🤖 Agente de cada participante vota</text><text class="sub " x="380" y="242">sugestão pronta por item</text><line class="edge" x1="380" y1="258" x2="380" y2="286" marker-end="url(#arr)"/><rect class="node" x="120" y="286" width="520" height="64" rx="8"/><text class="" x="380" y="313">🧭 Consensus dos agentes</text><text class="sub " x="380" y="334">convergências e divergências</text><line class="edge" x1="380" y1="350" x2="380" y2="378" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="378" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="405">👥 Humanos decidem</text><text class="sub human-txt" x="380" y="426">seguem, ajustam ou rejeitam</text><line class="edge" x1="380" y1="442" x2="380" y2="470" marker-end="url(#arr)"/><rect class="node node-human" x="120" y="470" width="520" height="64" rx="8"/><text class="human-txt" x="380" y="497">✅ Ata + tarefas</text><text class="sub human-txt" x="380" y="518">trilha completa publicada</text></svg><figcaption><span class="l-pt">Empresa: reunião vira ata aprovada.</span><span class="l-en">Company: meeting becomes approved minutes.</span></figcaption></figure><p><a href="fluxo-contrato.html"><span class="l-pt">Próximo: fluxo contrato →</span><span class="l-en">Next: contract flow →</span></a></p>
 
 </main>
 <footer>
 <p>CRIPTOGRAFIA — AI First. <span class="l-pt">Sem IA, a gente não faz nada. Com IA, humanos decidem melhor.</span><span class="l-en">Without AI, we do nothing. With AI, humans decide better.</span></p>
-<p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
+<details><summary><span class="l-pt">Diagrama Mermaid (fonte)</span><span class="l-en">Mermaid diagram (source)</span></summary><pre><code>```mermaid
+flowchart TD
+    A["🎙️ Reunião acontece<br/>agente ouve e lê o autorizado"] --> B["📝 Ata em tempo real<br/>itens, responsáveis, prazos"]
+    B --> C["🤖 Agente de cada participante vota<br/>sugestão pronta por item"]
+    C --> D["🧭 Consensus dos agentes<br/>convergências e divergências"]
+    D --> E{"👥 Humanos decidem"}
+    E -- "ajustar" --> C
+    E -- "seguir" --> F["✅ Ata + tarefas<br/>trilha completa publicada"]
+```</code></pre></details><p><a href="mailto:marco@criptografia.app">marco@criptografia.app</a> · <a href="https://www.criptografia.app/">criptografia.app</a> · <span class="l-pt">Protótipo em desenvolvimento, pré-receita. Pilotos sob conversa.</span><span class="l-en">Prototype in development, pre-revenue. Pilots by conversation.</span></p>
 </footer>
 
 <script>
