@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIVATE — Banco privado cripto agêntico · CRIPTOGRAFIA</title>
+<meta name="description" content="PRIVATE by CRIPTOGRAFIA — agentic crypto private bank on your Safe multisig. Your keys, your command.">
+<link rel="canonical" href="https://www.criptografia.app/private/"><style>
+:root{--phos:#3dff73;--phos-dim:#1d9e46;--bg:#020604;--panel:#04140a;--line:#14532d;--txt:#c9f7d4;--mut:#7fb98d}
+body.amber{--phos:#ffb000;--phos-dim:#b57e00;--bg:#070502;--panel:#171004;--line:#5c4300;--txt:#ffe9bd;--mut:#c9a45c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.65}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.l-en{display:none}body.en .l-en{display:inline}body.en .l-pt{display:none}
+a{color:var(--phos)}a:hover{text-shadow:0 0 8px var(--phos)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{max-width:1060px;margin:auto;display:flex;gap:1.1rem;align-items:center;padding:.7rem 1.2rem;flex-wrap:wrap}
+.nav .brand{font-weight:700;letter-spacing:.18em;color:var(--phos);text-decoration:none;text-shadow:0 0 10px var(--phos-dim)}
+.nav a{color:var(--txt);text-decoration:none;font-size:.85rem}.nav a:hover{color:var(--phos)}
+.nav .sp{flex:1}.tog{background:none;border:1px solid var(--line);color:var(--phos);font:inherit;font-size:.75rem;padding:.25rem .6rem;cursor:pointer}
+main{max-width:1060px;margin:auto;padding:0 1.2rem 4rem}
+.hero{text-align:center;padding:4.5rem 0 3rem}
+.hero .kicker{letter-spacing:.35em;font-size:.75rem;color:var(--mut)}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);margin:.4rem 0;letter-spacing:.14em;color:var(--phos);text-shadow:0 0 22px var(--phos-dim),0 0 60px var(--phos-dim)}
+.hero .tag{font-size:clamp(1rem,2.6vw,1.35rem);max-width:760px;margin:1rem auto}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--phos);vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scan{height:2px;background:linear-gradient(90deg,transparent,var(--phos),transparent);box-shadow:0 0 14px var(--phos);margin:2.2rem auto;max-width:720px}
+section{padding:2.2rem 0;border-top:1px solid var(--line)}
+h2{color:var(--phos);letter-spacing:.08em;font-size:1.5rem;text-shadow:0 0 12px var(--phos-dim)}
+h3{color:var(--phos);font-size:1.05rem;margin-top:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{border:1px solid var(--line);background:var(--panel);padding:1.2rem}
+.card h3{margin-top:0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;counter-reset:step}
+.step{border:1px solid var(--line);padding:1rem;background:var(--panel)}
+.step::before{counter-increment:step;content:"0" counter(step);display:block;color:var(--phos);font-size:1.4rem;text-shadow:0 0 10px var(--phos-dim)}
+code{background:var(--panel);border:1px solid var(--line);padding:.05rem .35rem;color:var(--phos)}
+pre{background:var(--panel);border:1px solid var(--line);padding:1rem;overflow-x:auto;font-size:.85rem}
+pre code{border:0;background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}th{color:var(--phos)}
+details{border:1px solid var(--line);padding:.9rem 1.1rem;margin:.6rem 0;background:var(--panel)}
+summary{cursor:pointer;color:var(--phos)}
+.cta{display:inline-block;border:1px solid var(--phos);color:var(--phos);padding:.8rem 1.6rem;text-decoration:none;letter-spacing:.1em;margin:.4rem}
+.cta:hover{background:var(--phos);color:#000;text-shadow:none}
+.honest{border-left:3px solid var(--phos);padding:.6rem 1rem;color:var(--mut);background:var(--panel)}
+.docnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.docnav a{display:block;border:1px solid var(--line);background:var(--panel);padding:1.1rem;text-decoration:none;color:var(--txt)}
+.docnav a b{color:var(--phos);display:block;margin-bottom:.3rem}
+footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--mut);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+
+
+.flowchart{margin:1.4rem 0;border:1px solid var(--line);background:var(--panel);padding:1rem}
+.flowchart svg{width:100%;height:auto;display:block}
+.flowchart .node{fill:var(--panel);stroke:var(--phos);stroke-width:1.5}
+.flowchart .node-human{fill:var(--phos)}
+.flowchart text{fill:var(--txt);font-family:ui-monospace,Menlo,monospace;font-size:15px;text-anchor:middle}
+.flowchart .sub{fill:var(--mut);font-size:11.5px}
+.flowchart .human-txt{fill:#000;font-weight:700}
+.flowchart .edge{stroke:var(--phos);stroke-width:2;fill:none;stroke-dasharray:7 6;animation:dashflow 1.2s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-13}}
+.flowchart figcaption{color:var(--mut);font-size:.85rem;text-align:center;margin-top:.6rem}
+#agent-net{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.flowchart .edge{animation:none}}
+
+</style>
+</head><body><header><nav class="nav"><a class="brand" href="index.html">PRIVATE</a>
+<a href="#definicao"><span class="l-pt">Definição</span><span class="l-en">Definition</span></a><a href="#mesas"><span class="l-pt">Mesas</span><span class="l-en">Desks</span></a><a href="#como"><span class="l-pt">Como funciona</span><span class="l-en">How it works</span></a><a href="#deployment">Deployment</a><a href="docs/index.html"><span class="l-pt">Documentação</span><span class="l-en">Documentation</span></a><a href="https://www.criptografia.app/">CRIPTOGRAFIA</a>
+<span class="sp"></span><button class="tog" id="btn-amber">ÂMBAR</button><button class="tog" id="btn-lang">EN/PT</button></nav></header><main><div class="hero"><div class="kicker">CRIPTOGRAFIA · AI FIRST</div><h1>PRIVATE</h1>
+<p class="tag"><span class="l-pt">Autocustódia sua. Inteligência nossa. Você assina.</span><span class="l-en">Your custody. Our intelligence. You sign.</span> <span class="cursor"></span></p>
+<p><span class="l-pt">Banco privado cripto agêntico, na sua Safe multisig. Suas chaves, seu comando.</span><span class="l-en">An agentic crypto private bank on your Safe multisig. Your keys, your command.</span></p>
+<div class="scan"></div>
+<a class="cta" href="mailto:marco@criptografia.app?subject=Piloto%20PRIVATE"><span class="l-pt">PILOTO SOB CONVERSA</span><span class="l-en">PILOT BY CONVERSATION</span></a>
+<a class="cta" href="https://private.criptografia.app/" target="_blank" rel="noopener"><span class="l-pt">VER DEMO ATUAL</span><span class="l-en">VIEW CURRENT DEMO</span></a></div>
+<section id="definicao"><h2><span class="l-pt">O problema</span><span class="l-en">The problem</span></h2>
+<p><span class="l-pt">Patrimônio cripto sério fica preso entre dois extremos: exchange com custódia de terceiro, ou autocustódia solitária sem análise profissional. Falta a camada de private bank — mesas especializadas lendo mercado, risco e liquidez — sem entregar as chaves a ninguém.</span><span class="l-en">Serious crypto wealth is stuck between two extremes: third-party custody at an exchange, or lonely self-custody with no professional analysis. What is missing is the private-bank layer — specialized desks reading market, risk and liquidity — without handing your keys to anyone.</span></p>
+<div class="grid">
+<div class="card"><h3><span class="l-pt">Suas chaves, sua Safe</span><span class="l-en">Your keys, your Safe</span></h3><p><span class="l-pt">Nunca custodiamos fundos. O PRIVATE opera sobre a Safe multisig do cliente, sob as regras do cliente.</span><span class="l-en">We never custody funds. PRIVATE operates on the client's Safe multisig, under the client's rules.</span></p></div>
+<div class="card"><h3>Fail-closed</h3><p><span class="l-pt">Proposta sem quórum das mesas, ou com veto, simplesmente não executa. Na dúvida, nada se move.</span><span class="l-en">A proposal without desk quorum, or with a veto, simply does not execute. In doubt, nothing moves.</span></p></div>
+<div class="card"><h3><span class="l-pt">Você assina</span><span class="l-en">You sign</span></h3><p><span class="l-pt">A IA propõe e fundamenta; a aprovação e a assinatura são sempre humanas. Sem promessa de retorno.</span><span class="l-en">AI proposes and grounds; approval and signature are always human. No promised returns.</span></p></div>
+<div class="card"><h3><span class="l-pt">Trilha auditável</span><span class="l-en">Audit trail</span></h3><p><span class="l-pt">Cada proposta carrega pareceres das mesas, contexto lido e decisão final — registrado e revisável.</span><span class="l-en">Every proposal carries desk opinions, context read and final decision — recorded and reviewable.</span></p></div>
+</div></section>
+<section id="mesas"><h2><span class="l-pt">Nove mesas de IA</span><span class="l-en">Nine AI desks</span></h2>
+<p><span class="l-pt">Nove mesas leem contexto, risco e liquidez antes de qualquer movimento. Cada uma julga pela sua lente e emite parecer; o quórum libera, o veto bloqueia.</span><span class="l-en">Nine desks read context, risk and liquidity before any movement. Each judges through its own lens and issues an opinion; quorum releases, veto blocks.</span></p>
+<div class="grid"><div class="card"><h3><span class="l-pt">Mercado</span><span class="l-en">Market</span></h3></div><div class="card"><h3><span class="l-pt">Risco</span><span class="l-en">Risk</span></h3></div><div class="card"><h3><span class="l-pt">Liquidez</span><span class="l-en">Liquidity</span></h3></div><div class="card"><h3><span class="l-pt">Tesouraria</span><span class="l-en">Treasury</span></h3></div><div class="card"><h3><span class="l-pt">Compliance</span><span class="l-en">Compliance</span></h3></div><div class="card"><h3><span class="l-pt">Segurança</span><span class="l-en">Security</span></h3></div><div class="card"><h3><span class="l-pt">On-chain</span><span class="l-en">On-chain</span></h3></div><div class="card"><h3><span class="l-pt">Macro</span><span class="l-en">Macro</span></h3></div><div class="card"><h3><span class="l-pt">Execução</span><span class="l-en">Execution</span></h3></div></div></section>
+<section id="como"><h2><span class="l-pt">Como funciona</span><span class="l-en">How it works</span></h2><figure class="flowchart"><svg viewBox="0 0 1000 170" role="img" aria-label="Fluxo PRIVATE"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="var(--phos)" stroke-width="1.5"/></marker></defs><path class="edge" d="M190 85 L208 85" marker-end="url(#arr)"/><path class="edge" d="M388 85 L406 85" marker-end="url(#arr)"/><path class="edge" d="M586 85 L604 85" marker-end="url(#arr)"/><path class="edge" d="M784 85 L802 85" marker-end="url(#arr)"/><rect class="node" x="10" y="40" width="180" height="90" rx="6"/><text class="" x="100" y="78"><span class="l-pt">Safe multisig</span><span class="l-en">Client Safe</span></text><text class="sub " x="100" y="102"><span class="l-pt">do cliente</span><span class="l-en">multisig</span></text><rect class="node" x="208" y="40" width="180" height="90" rx="6"/><text class="" x="298" y="78"><span class="l-pt">9 mesas de IA</span><span class="l-en">9 AI desks</span></text><text class="sub " x="298" y="102"><span class="l-pt">analisam</span><span class="l-en">analyze</span></text><rect class="node" x="406" y="40" width="180" height="90" rx="6"/><text class="" x="496" y="78"><span class="l-pt">Fail-closed</span><span class="l-en">Fail-closed</span></text><text class="sub " x="496" y="102"><span class="l-pt">veto bloqueia</span><span class="l-en">veto blocks</span></text><rect class="node node-human" x="604" y="40" width="180" height="90" rx="6"/><text class="human-txt" x="694" y="78"><span class="l-pt">Você aprova</span><span class="l-en">You approve</span></text><text class="sub human-txt" x="694" y="102"><span class="l-pt">e assina</span><span class="l-en">and sign</span></text><rect class="node" x="802" y="40" width="180" height="90" rx="6"/><text class="" x="892" y="78"><span class="l-pt">Autocustódia</span><span class="l-en">Self-custody</span></text><text class="sub " x="892" y="102"><span class="l-pt">sempre sua</span><span class="l-en">always yours</span></text></svg><figcaption><span class="l-pt">Nenhuma mesa move fundos sozinha: sem quórum, ou com veto, a proposta não executa.</span><span class="l-en">No desk moves funds alone: without quorum, or with a veto, the proposal does not execute.</span></figcaption></figure>
+<h3><span class="l-pt">Piloto — escolha uma porta</span><span class="l-en">Pilot — choose one door</span></h3>
+<p><b>A.</b> <span class="l-pt">Diagnóstico de estrutura. Revisamos sua configuração atual — multisig, limites, quem assina o quê — e desenhamos a arquitetura PRIVATE para o seu caso, sem mover um satoshi.</span><span class="l-en">Structure diagnostic. We review your current setup — multisig, limits, who signs what — and design the PRIVATE architecture for your case, without moving a single satoshi.</span></p>
+<p><b>B.</b> <span class="l-pt">Piloto guiado. Safe dedicada com limite pequeno definido por você, mesas operando sob suas regras, você aprovando cada movimento. Escala só depois de provar.</span><span class="l-en">Guided pilot. A dedicated Safe with a small limit set by you, desks operating under your rules, you approving every movement. It scales only after it proves itself.</span></p>
+<p class="honest"><span class="l-pt">Pré-receita, em desenvolvimento — pilotos sob conversa. NDA antes de qualquer detalhe de patrimônio.</span><span class="l-en">Pre-revenue, in development — pilots by conversation. NDA before any wealth detail is shared.</span></p></section>
+<section id="deployment"><h2>Deployment</h2>
+<p><span class="l-pt">Você escolhe onde a IA roda — o mesmo produto, três níveis de privacidade e custo.</span><span class="l-en">You choose where the AI runs — the same product, three levels of privacy and cost.</span></p>
+<table><tr><th><span class="l-pt">Modelo</span><span class="l-en">Model</span></th><th><span class="l-pt">Como é</span><span class="l-en">How it works</span></th><th><span class="l-pt">Privacidade</span><span class="l-en">Privacy</span></th></tr>
+<tr><td><b>BYO Keys</b></td><td><span class="l-pt">Suas chaves e agentes MCP; nós orquestramos mesas, quórum e trilha.</span><span class="l-en">Your keys and MCP agents; we orchestrate desks, quorum and trail.</span></td><td><span class="l-pt">No seu contrato com o provedor</span><span class="l-en">Under your provider contract</span></td></tr>
+<tr><td><b><span class="l-pt">Appliance on-prem</span><span class="l-en">On-prem appliance</span></b></td><td><span class="l-pt">Hardware + modelos locais rodando na sua casa.</span><span class="l-en">Hardware + local models running in your house.</span></td><td><span class="l-pt">Dado nunca sai</span><span class="l-en">Data never leaves</span></td></tr>
+<tr><td><b>Hosted inference</b></td><td><span class="l-pt">Inferência hospedada, custo dividido, paga por uso.</span><span class="l-en">Hosted inference, shared cost, pay per use.</span></td><td><span class="l-pt">Nossa nuvem sob NDA</span><span class="l-en">Our cloud under NDA</span></td></tr></table></section>
+<section><h2><span class="l-pt">Comece pelo diagnóstico</span><span class="l-en">Start with the diagnostic</span></h2>
+<p><span class="l-pt">Uma conversa, sob NDA, sobre a sua estrutura atual. Sem mover um satoshi.</span><span class="l-en">One conversation, under NDA, about your current structure. Without moving a single satoshi.</span></p>
+<a class="cta" href="mailto:marco@criptografia.app?subject=Piloto%20PRIVATE"><span class="l-pt">FALAR COM A CRIPTOGRAFIA</span><span class="l-en">TALK TO CRIPTOGRAFIA</span></a>
+<a class="cta" href="https://private.criptografia.app/" target="_blank" rel="noopener"><span class="l-pt">DEMO ATUAL</span><span class="l-en">CURRENT DEMO</span></a></section>
+</main><footer>PRIVATE · CRIPTOGRAFIA · AI First — <span class="l-pt">soberania é arquitetura</span><span class="l-en">sovereignty is architecture</span> · Curitiba/PR</footer><script>
+document.getElementById('btn-amber').onclick=()=>document.body.classList.toggle('amber');
+document.getElementById('btn-lang').onclick=()=>{document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'pt-BR';};
+</script></body></html>
