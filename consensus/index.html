@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 #agent-net{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel)}
 @media(prefers-reduced-motion:reduce){.flowchart .edge{animation:none}}
 
-</style>
+.swatches,.flags{display:inline-flex;gap:7px;align-items:center}.swatch{width:17px;height:17px;padding:0;border:1px solid rgba(255,255,255,.35);opacity:.45;cursor:pointer;background:none;transition:opacity .2s,box-shadow .2s,transform .2s}.swatch-green{background:#3dff6e;color:#3dff6e}.swatch-amber{background:#ffb000;color:#ffb000}.swatch:hover{opacity:.85}.swatch.on{opacity:1;box-shadow:0 0 10px currentColor;transform:scale(1.14);border-color:#fff}.flagbtn{padding:2px;line-height:0;opacity:.4;border:1px solid transparent;background:none;cursor:pointer;transition:opacity .2s,transform .2s,border-color .2s}.flagbtn:hover{opacity:.85}.flagbtn.on{opacity:1;transform:scale(1.12);border-color:var(--phos,#39ff7a);box-shadow:0 0 10px var(--phos-dim,#1d9e42)}</style>
 </head>
 <body>
 <header><nav class="nav">
@@ -78,8 +78,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 <a href="docs/index.html"><span class="l-pt">Documentação</span><span class="l-en">Documentation</span></a>
 
 <span class="sp"></span>
-<button class="tog" id="btn-amber">ÂMBAR</button>
-<button class="tog" id="btn-lang">EN/PT</button>
+<span class="swatches" role="group" aria-label="Cor / Color"><button class="swatch swatch-green on" id="sw-green" aria-label="Verde / Green" aria-pressed="true" title="Verde"></button><button class="swatch swatch-amber" id="sw-amber" aria-label="Âmbar / Amber" aria-pressed="false" title="Âmbar"></button></span><span class="flags" role="group" aria-label="Idioma / Language"><button class="flagbtn on" id="flag-pt" aria-label="Português" aria-pressed="true" title="Português"><svg viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect width="28" height="20" fill="#009739"/><polygon points="14,2 26,10 14,18 2,10" fill="#fedD00"/><circle cx="14" cy="10" r="4.2" fill="#012169"/><path d="M10.2 8.6 Q14 11.4 17.9 9.2" stroke="#fff" stroke-width="1.1" fill="none"/></svg></button><button class="flagbtn" id="flag-en" aria-label="English" aria-pressed="false" title="English"><svg viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect width="28" height="20" fill="#012169"/><path d="M0 0 L28 20 M28 0 L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 L28 20 M28 0 L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M14 0 V20 M0 10 H28" stroke="#fff" stroke-width="6.5"/><path d="M14 0 V20 M0 10 H28" stroke="#C8102E" stroke-width="3.8"/></svg></button></span>
 </nav></header>
 <main>
 
@@ -264,10 +263,13 @@ requestAnimationFrame(draw);
 const b=document.body;
 try{if(localStorage.getItem('cons-lang')==='en')b.classList.add('en');
 if(localStorage.getItem('cons-amber')==='1')b.classList.add('amber');}catch(e){}
-document.getElementById('btn-lang').onclick=()=>{b.classList.toggle('en');
-try{localStorage.setItem('cons-lang',b.classList.contains('en')?'en':'pt')}catch(e){}};
-document.getElementById('btn-amber').onclick=()=>{b.classList.toggle('amber');
-try{localStorage.setItem('cons-amber',b.classList.contains('amber')?'1':'0')}catch(e){}};
+function setColor(a){document.body.classList.toggle('amber',a);document.getElementById('sw-green').classList.toggle('on',!a);document.getElementById('sw-amber').classList.toggle('on',a);document.getElementById('sw-green').setAttribute('aria-pressed',!a);document.getElementById('sw-amber').setAttribute('aria-pressed',a);try{localStorage.setItem('cons-amber',a?'1':'0')}catch(e){}}
+function setLang(en){document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-BR';document.getElementById('flag-pt').classList.toggle('on',!en);document.getElementById('flag-en').classList.toggle('on',en);document.getElementById('flag-pt').setAttribute('aria-pressed',!en);document.getElementById('flag-en').setAttribute('aria-pressed',en);try{localStorage.setItem('cons-lang',en?'en':'pt')}catch(e){}}
+document.getElementById('sw-green').onclick=()=>setColor(false);
+document.getElementById('sw-amber').onclick=()=>setColor(true);
+document.getElementById('flag-pt').onclick=()=>setLang(false);
+document.getElementById('flag-en').onclick=()=>setLang(true);
+setColor(b.classList.contains('amber'));setLang(b.classList.contains('en'));
 </script>
 
 </body>
