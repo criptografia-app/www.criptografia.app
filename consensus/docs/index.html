@@ -52,8 +52,8 @@ summary{cursor:pointer;color:var(--phos)}
 footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--mut);font-size:.85rem}
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
 .swatches,.flags{display:inline-flex;gap:7px;align-items:center}.swatch{width:17px;height:17px;padding:0;border:1px solid rgba(255,255,255,.35);opacity:.45;cursor:pointer;background:none;transition:opacity .2s,box-shadow .2s,transform .2s}.swatch-green{background:#3dff6e;color:#3dff6e}.swatch-amber{background:#ffb000;color:#ffb000}.swatch:hover{opacity:.85}.swatch.on{opacity:1;box-shadow:0 0 10px currentColor;transform:scale(1.14);border-color:#fff}.flagbtn{padding:2px;line-height:0;opacity:.4;border:1px solid transparent;background:none;cursor:pointer;transition:opacity .2s,transform .2s,border-color .2s}.flagbtn:hover{opacity:.85}.flagbtn.on{opacity:1;transform:scale(1.12);border-color:var(--phos,#39ff7a);box-shadow:0 0 10px var(--phos-dim,#1d9e42)}</style>
-</head>
-<body>
+<script>try{var _t=localStorage.getItem('criptografia-theme')||(localStorage.getItem('cons-amber')==='1'?'amber':null);var _l=localStorage.getItem('criptografia-lang')||localStorage.getItem('cons-lang');if(_t==='amber')document.documentElement.classList.add('amber');if(_l==='en')document.documentElement.classList.add('en');}catch(e){}</script></head>
+<body><script>try{if(document.documentElement.classList.contains('amber'))document.body.classList.add('amber');if(document.documentElement.classList.contains('en'))document.body.classList.add('en');}catch(e){}</script>
 <header><nav class="nav">
 <a class="brand" href="https://www.criptografia.app/" aria-label="CRIPTOGRAFIA — home">← CRIPTOGRAFIA</a>
 <a class="brand" href="../index.html">CONSENSUS</a>
@@ -88,10 +88,10 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 
 <script>
 const b=document.body;
-try{if(localStorage.getItem('cons-lang')==='en')b.classList.add('en');
-if(localStorage.getItem('cons-amber')==='1')b.classList.add('amber');}catch(e){}
-function setColor(a){document.body.classList.toggle('amber',a);document.getElementById('sw-green').classList.toggle('on',!a);document.getElementById('sw-amber').classList.toggle('on',a);document.getElementById('sw-green').setAttribute('aria-pressed',!a);document.getElementById('sw-amber').setAttribute('aria-pressed',a);try{localStorage.setItem('cons-amber',a?'1':'0')}catch(e){}}
-function setLang(en){document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-BR';document.getElementById('flag-pt').classList.toggle('on',!en);document.getElementById('flag-en').classList.toggle('on',en);document.getElementById('flag-pt').setAttribute('aria-pressed',!en);document.getElementById('flag-en').setAttribute('aria-pressed',en);try{localStorage.setItem('cons-lang',en?'en':'pt')}catch(e){}}
+try{if((localStorage.getItem('criptografia-lang')||localStorage.getItem('cons-lang'))==='en')b.classList.add('en');
+if((localStorage.getItem('criptografia-theme')==='amber'||localStorage.getItem('cons-amber')==='1'))b.classList.add('amber');}catch(e){}
+function setColor(a){document.body.classList.toggle('amber',a);document.getElementById('sw-green').classList.toggle('on',!a);document.getElementById('sw-amber').classList.toggle('on',a);document.getElementById('sw-green').setAttribute('aria-pressed',!a);document.getElementById('sw-amber').setAttribute('aria-pressed',a);try{localStorage.setItem('criptografia-theme',a?'amber':'green');localStorage.setItem('cons-amber',a?'1':'0')}catch(e){}}
+function setLang(en){document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-BR';document.getElementById('flag-pt').classList.toggle('on',!en);document.getElementById('flag-en').classList.toggle('on',en);document.getElementById('flag-pt').setAttribute('aria-pressed',!en);document.getElementById('flag-en').setAttribute('aria-pressed',en);try{localStorage.setItem('criptografia-lang',en?'en':'pt');localStorage.setItem('cons-lang',en?'en':'pt')}catch(e){}}
 document.getElementById('sw-green').onclick=()=>setColor(false);
 document.getElementById('sw-amber').onclick=()=>setColor(true);
 document.getElementById('flag-pt').onclick=()=>setLang(false);
