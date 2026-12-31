@@ -287,7 +287,7 @@ for (const p of PRODUCTS){
   const b = document.createElement("button");
   b.className = "orb born"; b.id = "orb-" + p.id;
   b.setAttribute("aria-label", p.label.pt);
-  b.innerHTML = '<span class="core"></span><span class="label"></span><span class="synopsis"></span>';
+  b.innerHTML = '<span class="core"></span><span class="label">'+p.label.pt+'</span><span class="synopsis">'+p.syn.pt+'</span>';
   b.addEventListener("click", e => {
     e.stopPropagation();
     if (suppressOrbClick){ suppressOrbClick = false; return; } // foi arrasto, não clique
@@ -762,5 +762,5 @@ $("btn-listen").addEventListener("click", () => { revealStart = performance.now(
 
 renderLabels();
 </script>
-<script>try{setColor(document.body.classList.contains('amber'));setLang(document.body.classList.contains('en'));}catch(e){}</script></body>
+</body>
 </html>
