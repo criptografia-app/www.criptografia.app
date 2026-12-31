@@ -72,6 +72,16 @@ footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;co
 .parr{align-self:center;color:var(--phos);font-size:1.35rem;text-shadow:0 0 10px var(--phos);flex:0 0 auto}
 .pflow-note{color:var(--mut);font-size:.88rem;text-align:center;margin:.4rem 0 1.4rem}
 @media(max-width:760px){.pflow{flex-direction:column;gap:.35rem}.pstep{min-height:0;padding:1rem}.parr{transform:rotate(90deg);line-height:1;padding:.15rem 0}}
+
+.pstep{position:relative;transition:none;animation:pulsebox 5s ease-in-out infinite}
+.pstep:nth-of-type(1){animation-delay:0s}.pstep:nth-of-type(3){animation-delay:1s}.pstep:nth-of-type(5){animation-delay:2s}.pstep:nth-of-type(7){animation-delay:3s}.pstep:nth-of-type(9){animation-delay:4s}
+.parr{animation:pulsearr 5s ease-in-out infinite}
+.parr:nth-of-type(2){animation-delay:.5s}.parr:nth-of-type(4){animation-delay:1.5s}.parr:nth-of-type(6){animation-delay:2.5s}.parr:nth-of-type(8){animation-delay:3.5s}
+@keyframes pulsebox{0%,18%,100%{box-shadow:0 0 8px color-mix(in srgb,var(--phos) 15%,transparent);border-color:var(--line)}7%{box-shadow:0 0 26px var(--phos),0 0 54px color-mix(in srgb,var(--phos) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--phos) 35%,transparent);border-color:var(--phos)}}
+@keyframes pulsearr{0%,18%,100%{opacity:.45;text-shadow:none}7%{opacity:1;text-shadow:0 0 16px var(--phos),0 0 34px var(--phos)}}
+.pstep.human{animation-name:pulsehuman}
+@keyframes pulsehuman{0%,18%,100%{box-shadow:0 0 10px color-mix(in srgb,var(--phos) 35%,transparent)}7%{box-shadow:0 0 34px var(--phos),0 0 70px var(--phos)}}
+@media(prefers-reduced-motion:reduce){.pstep,.parr{animation:none}}
 </style>
 <script>try{var _t=localStorage.getItem('criptografia-theme')||(localStorage.getItem('cons-amber')==='1'?'amber':null);var _l=localStorage.getItem('criptografia-lang')||localStorage.getItem('cons-lang');if(_t==='amber')document.documentElement.classList.add('amber');if(_l==='en')document.documentElement.classList.add('en');}catch(e){}</script></head><body><script>try{if(document.documentElement.classList.contains('amber'))document.body.classList.add('amber');if(document.documentElement.classList.contains('en'))document.body.classList.add('en');}catch(e){}</script><header><nav class="nav">
 <a class="brand" href="https://www.criptografia.app/" aria-label="CRIPTOGRAFIA — home">← CRIPTOGRAFIA</a><a class="brand" href="index.html">PRIVATE</a>
