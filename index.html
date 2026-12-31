@@ -25,7 +25,10 @@ a{color:var(--phosphor)}
 /* top bar */
 .topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;
   align-items:center;padding:14px 20px;z-index:30;font-size:13px;letter-spacing:.18em}
-.topbar .brand{letter-spacing:.42em;font-size:14px}
+.topbar .brand{letter-spacing:.34em;font-size:clamp(19px,3.4vw,30px);line-height:1;font-family:'Courier New',ui-monospace,monospace;font-weight:700;
+  color:var(--phosphor);text-shadow:0 0 2px #fff,0 0 8px var(--phosphor),0 0 20px var(--glow),0 0 42px var(--glow);
+  cursor:default;user-select:none;white-space:nowrap}
+.topbar .brand .scr{color:var(--ink);opacity:.75}
 .toggles{display:flex;gap:18px;align-items:center}
 .swatches{display:flex;gap:7px;align-items:center}
 .swatch{width:17px;height:17px;padding:0;border:1px solid rgba(255,255,255,.35);opacity:.45;transition:opacity .2s,box-shadow .2s,transform .2s}
@@ -151,6 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;
 footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
 
 @media (max-width:640px){
+  .topbar{padding:12px 12px}.topbar .brand{font-size:19px;letter-spacing:.22em}
   .orbit-wrap{width:100vmin;height:100vmin}
   .turing{width:94%}
   .orb .label{font-size:10px;letter-spacing:.14em}
@@ -774,6 +778,40 @@ $("btn-listen").addEventListener("click", () => { revealStart = performance.now(
 
 
 renderLabels();
+
+/* CRT/LED sign: CRIPTOGRAFIA decodes from scrambled glyphs (metaver5o banner vibe) */
+(function(){
+  var el=document.querySelector('.topbar .brand'); if(!el) return;
+  var TARGET='CRIPTOGRAFIA';
+  var GLYPHS='▓▒░#@$%&/\\<>01ΞΨΩλ§';
+  var reduced=document.body.classList.contains('reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.setAttribute('aria-label',TARGET); el.setAttribute('role','img');
+  if(reduced){ el.textContent=TARGET; return; }
+  var timer=null, running=false;
+  function frame(resolved){
+    var out='';
+    for(var i=0;i<TARGET.length;i++){
+      if(i<resolved) out+=TARGET[i];
+      else out+='<span class="scr">'+GLYPHS[Math.floor(Math.random()*GLYPHS.length)]+'</span>';
+    }
+    el.innerHTML=out;
+  }
+  function decode(){
+    if(running) return; running=true;
+    var resolved=0, ticks=0;
+    frame(0);
+    timer=setInterval(function(){
+      ticks++;
+      if(ticks%3===0) resolved++;
+      frame(resolved);
+      if(resolved>=TARGET.length){ clearInterval(timer); el.textContent=TARGET; running=false; }
+    },42);
+  }
+  decode();
+  el.addEventListener('mouseenter',decode);
+  el.addEventListener('click',decode);
+  setInterval(function(){ if(!document.hidden) decode(); },14000);
+})();
 </script>
 </body>
 </html>
